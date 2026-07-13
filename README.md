@@ -1,7 +1,9 @@
 # Anmol Krishna — Portfolio (Full-Stack)
 
+**Live site:** https://anmol-krishna.vercel.app
+
 An interactive portfolio with a curated "Ask Anmol" chatbot and a contact form that
-stores every visitor question in a database.
+stores every visitor question in a database, plus a private `/admin` page to read them.
 
 - **client/** — React + Vite frontend (the portfolio)
 - **server/** — Express + MongoDB backend (stores contact-form messages)
@@ -52,6 +54,10 @@ The contact form won't save yet — that needs the backend (next steps).
 5. Replace `USER` and `PASSWORD` with your DB user's, and add a database name before the `?`,
    e.g. `.../cluster0.xxxxx.mongodb.net/portfolio?retryWrites=...`
 
+> If you see `MongoServerSelectionError: read ECONNRESET`, your network is likely blocking
+> the driver's default IPv6 attempt. The backend already forces IPv4 (`family: 4` in
+> `server/index.js`), which fixes this on almost all networks.
+
 ---
 
 ## 4. Run the backend locally
@@ -77,13 +83,15 @@ npm run dev
 You should see `MongoDB connected` and `API running on port 5000`.
 
 **Test it:** with both `client` (5173) and `server` (5000) running, submit the contact
-form on the site → it should say "Sent". Verify it saved by visiting in your browser:
+form on the site → it should say "Thanks — your message was saved." Verify it saved by
+visiting in your browser:
 
 ```
 http://localhost:5000/api/messages?key=YOUR_ADMIN_KEY
 ```
 
-(use the same `ADMIN_KEY` you set). You'll see your message as JSON.
+(use the same `ADMIN_KEY` you set). You'll see your message as JSON — or, nicer, visit
+`http://localhost:5173/admin` and enter your `ADMIN_KEY` there for a clean message view.
 
 ---
 
@@ -138,7 +146,8 @@ git push -u origin main
    - **Framework Preset:** Vite (auto-detected)
 3. **Environment Variables** → add:
    - `VITE_API_URL` = your Render backend URL from step 6
-4. **Deploy.** You'll get a URL like `https://anmol-krishna.vercel.app`.
+4. **Deploy.** You'll get a URL like `https://your-project.vercel.app` — you can rename
+   this later in Vercel → Settings → Domains.
 
 ---
 
@@ -148,23 +157,60 @@ git push -u origin main
    `CLIENT_ORIGIN` = `http://localhost:5173,https://YOUR-SITE.vercel.app`
    (your real Vercel URL) → save → it redeploys.
 2. Test the live site's contact form. Read submissions anytime at:
-   `https://YOUR-BACKEND.onrender.com/api/messages?key=YOUR_ADMIN_KEY`
-
-Done — your portfolio is live and storing questions. 🎉
+   - `https://YOUR-BACKEND.onrender.com/api/messages?key=YOUR_ADMIN_KEY`, or
+   - `https://YOUR-SITE.vercel.app/admin` for a clean dashboard view.
 
 ---
 
-## Updating later
+## 9. SEO — get found on Google
 
-- Add your **resume**: open `client/src/App.jsx`, find `resume: ""` near the top, paste a
-  link (e.g. a Google Drive or PDF URL). Save, commit, push — Vercel redeploys automatically.
-- Any edit: `git add . && git commit -m "update" && git push` → both hosts auto-deploy.
-- New chatbot answers: edit the `chatKB` array in `App.jsx`.
+The frontend already ships with search-friendly metadata: page title/description, Open
+Graph tags, JSON-LD structured data identifying Anmol as a Person, `robots.txt`, and
+`sitemap.xml`.
+
+To get indexed faster:
+
+1. Go to **search.google.com/search-console** → add your Vercel URL as a property
+   (**URL prefix** method).
+2. Verify ownership via the **HTML tag** method — copy the `<meta name="google-site-
+   verification" ...>` tag it gives you into `client/index.html`'s `<head>`, then push.
+3. Once verified, go to **Sitemaps** → submit `sitemap.xml`.
+4. Go to **URL Inspection** → paste your homepage URL → **Request Indexing**.
+
+> New properties sometimes hit a daily indexing-request quota — if so, it resets in 24h
+> and Google will typically crawl the site on its own in the meantime anyway.
+
+---
+
+## Project structure
+
+```
+anmol-portfolio/
+├── client/                 # React + Vite frontend
+│   ├── public/
+│   │   ├── robots.txt
+│   │   ├── sitemap.xml
+│   │   └── favicon.svg
+│   ├── src/
+│   │   ├── App.jsx         # the portfolio (edit content/chatbot here)
+│   │   ├── Admin.jsx       # /admin — view submitted messages
+│   │   ├── main.jsx        # routes "/" → App, "/admin" → Admin
+│   │   └── index.css
+│   ├── index.html          # SEO meta tags, structured data
+│   └── vercel.json         # SPA routing so /admin doesn't 404
+└── server/                 # Express + MongoDB backend
+    ├── index.js            # API routes, rate limiting, honeypot
+    └── models/Message.js
+```
 
 ## Troubleshooting
 
 - **Form says "Couldn't send"** → backend not running, wrong `VITE_API_URL`, or
   `CLIENT_ORIGIN` doesn't include your frontend URL (CORS).
-- **Backend won't start** → check `MONGODB_URI` and that Atlas Network Access allows
-  `0.0.0.0/0`.
-- **Can't view messages** → the `key=` in the URL must exactly match `ADMIN_KEY`.
+- **Backend won't start / `ECONNRESET`** → check `MONGODB_URI` is correct and Atlas
+  Network Access allows `0.0.0.0/0`. Some networks also need the IPv4 fix mentioned in
+  step 3 — already built into `server/index.js`.
+- **Can't view messages** → the `key=` in the URL (or entered on `/admin`) must exactly
+  match `ADMIN_KEY`.
+- **`/admin` shows a 404 on Vercel** → make sure `client/vercel.json` was deployed;
+  it tells Vercel to serve `index.html` for every route.

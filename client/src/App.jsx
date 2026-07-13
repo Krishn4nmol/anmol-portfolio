@@ -183,7 +183,7 @@ const achievements = [
   "CGPA 9.77 in B.Tech CSE at KIIT — including a perfect 10.00 SGPA in the 2nd semester",
   "Authored/co-authored 3 research papers on serverless RL and medical imaging (1 under IEEE Access review, 1 submitted to engrXiv, and 1 submitted to DeLTA lab, IIIT Allahabad)",
   "Selected in the top 80 of 1,500+ students as an Adobe Student Ambassador",
-  "Mentored 100+ students in RPA & automation",
+  "Mentored 100+ students in RPA & automation — earned the Dedicated RPA Mentor Award",
   "NCC Naval Wing 'A' Certificate holder",
 ];
 
@@ -212,23 +212,64 @@ const codingProfiles = [
   { name: "Codeforces", handle: "@Cookscancook", rating: "Expert", url: "https://codeforces.com/profile/Cookscancook" },
 ];
 
-/* Chatbot knowledge base */
+/* Chatbot knowledge base — every answer below is cross-checked against the
+   data arrays above (experience, societies, achievements, education,
+   semesters, certifications, codingProfiles) so nothing here drifts from
+   what's actually shown on the page. */
 const chatKB = [
-  { keys: ["hi", "hello", "hey", "yo"], a: "Hey! I'm Anmol's assistant. Ask me about his projects, research, skills, experience, or how to reach him." },
+  { keys: ["hi", "hello", "hey", "yo"], a: "Hey! I'm Anmol's assistant. Ask me about his projects, research, skills, experience, achievements, education, or how to reach him." },
   { keys: ["who", "about", "yourself", "introduce", "background"], a: profile.about },
-  { keys: ["study", "college", "university", "kiit", "degree", "cgpa", "gpa", "education", "school", "class", "sgpa", "semester", "marksheet"], a: "Anmol is a third-year B.Tech CSE student at KIIT University (2024–2028) with a 9.77 CGPA — SGPAs of 9.85, 10.00, 9.62 and 9.63 across the first four semesters (including a perfect 10 in Sem 2). Class XII: 84.2%; Class X: 97%. Semester marksheets are on the site." },
-  { keys: ["project", "projects", "built", "made", "work on"], a: "Highlights: TWASAC (Transformer-SAC serverless scheduler, under IEEE Access review), a CASR reproduction study (engrXiv), DermaScan (medical-image classification, live demo), and an Attention Span Optimizer. Ask about any one!" },
-  { keys: ["twasac", "cold start", "soft actor", "sac", "transformer"], a: "TWASAC is Anmol's Transformer-Attention Soft Actor-Critic scheduler (an improvement over CASR). It cuts serverless cold-starts by 11.97–18.57 pp over the baseline across 7 seeds, lifts container utilization 98–214%, and is statistically validated (p < 0.001). Currently under IEEE Access review." },
-  { keys: ["casr", "reproduction", "scheduling", "w-tinylfu", "queue", "ppo"], a: "Anmol independently re-implemented the CASR serverless scheduler in Python (W-TinyLFU + PPO), verified on 1.3M Azure Functions 2019 invocations. He extended it with a novel K=4 queue design for up to 5.9 pp extra cold-start reduction. Submitted to engrXiv." },
-  { keys: ["dermascan", "skin", "lesion", "ham10000", "medical", "cbam", "cnn"], a: "DermaScan classifies skin lesions using MobileNetV3, EfficientNet-B0 and ShuffleNetV2 with CBAM attention on HAM10000. ShuffleNetV2 hit the best balanced accuracy (0.733) at just 1.39M params; there's a live Streamlit demo." },
-  { keys: ["attention", "optimizer", "eye", "mediapipe", "video"], a: "The Attention Span Optimizer tracks attention in real time with MediaPipe eye-tracking, feeds a PPO agent, and adapts video playback — with a Streamlit dashboard. Built end-to-end." },
-  { keys: ["skill", "skills", "tech", "stack", "language", "languages", "know"], a: "Languages: Java, C, C++, Python, JS, SQL. ML: PyTorch, RL (PPO/SAC), Transformers, MediaPipe. Web: React, TypeScript, Tailwind, Node, Express, Supabase, MongoDB. Tools: Git, UiPath, Streamlit, Docker." },
-  { keys: ["experience", "internship", "intern", "research", "iit", "iiit", "patna", "allahabad"], a: "Research internships at IIT Patna (serverless + RL, Dr. Rajiv Misra, May–Jul 2026) and IIIT Allahabad's DeLTA lab (medical CV, Dr. Shiv Ram Dubey, Jun 2026), plus Student Ambassador roles for Google Gemini, Adobe and Sanchar Saathi." },
+
+  // Education — general + KIIT + schools
+  { keys: ["study", "college", "university", "kiit", "degree", "education"], a: "Anmol is a third-year B.Tech CSE student at Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar (2024–2028), currently holding a 9.77 CGPA." },
+  { keys: ["cgpa", "gpa", "overall grade"], a: "Anmol's current CGPA is 9.77, built up over 4 semesters with SGPAs of 9.85, 10.00, 9.62 and 9.63." },
+  { keys: ["sgpa", "semester", "sem 1", "sem 2", "sem 3", "sem 4", "marksheet", "grade report"], a: "Semester-wise: Sem 1 — 9.85 SGPA / 9.85 CGPA. Sem 2 — 10.00 SGPA / 9.93 CGPA (also earned him the KIIT Merit Scholarship). Sem 3 — 9.62 SGPA / 9.82 CGPA. Sem 4 — 9.63 SGPA / 9.77 CGPA. All official marksheets are linked in the Academic Record section." },
+  { keys: ["scholarship", "merit"], a: "Anmol was awarded the KIIT Merit Scholarship for securing a 9.93 CGPA and a perfect 10.00 SGPA in his 2nd semester." },
+  { keys: ["class 12", "class xii", "12th", "senior secondary", "holy mission"], a: "Anmol scored 84.20% in Class XII (CBSE) from Holy Mission Secondary School, Patna, in 2024." },
+  { keys: ["class 10", "class x", "10th", "matriculation", "loyola"], a: "Anmol scored 97.00% in Class X (CBSE) from Loyola High School, Patna, in 2022." },
+  { keys: ["course", "courses", "subjects", "curriculum", "matlab"], a: "Key coursework spans Data Structures, Automata Theory & Formal Languages, Operating Systems, DBMS, OOP with Java, Computer Organization & Architecture, Discrete Mathematics, Probability & Statistics, Digital Systems Design, and MATLAB Applications." },
+
+  // Projects — overview + each one individually
+  { keys: ["project", "projects", "built", "made", "work on"], a: "Highlights: TWASAC (Transformer-SAC serverless scheduler, under IEEE Access review), a CASR reproduction study (submitted to engrXiv), DermaScan (medical-image classification, live demo), and an Attention Span Optimizer. Ask about any one!" },
+  { keys: ["twasac", "cold start", "soft actor", "sac", "transformer"], a: "TWASAC is Anmol's Transformer-Attention Soft Actor-Critic scheduler (an improvement over CASR). It cuts serverless cold-starts by 11.97–18.57 pp over the baseline across 7 seeds (std just 0.09–0.24 pp), lifts container utilization 98–214%, cuts carbon emissions 10.4–16.8%, and is statistically validated (p < 0.001, Cohen's d > 3.0). Currently under IEEE Access review." },
+  { keys: ["casr", "reproduction", "scheduling", "w-tinylfu", "queue", "ppo", "k=4"], a: "Anmol independently re-implemented the CASR serverless scheduler in Python (W-TinyLFU S-Cache + PPO agent), verified on 1,332,032 real Azure Functions 2019 invocations against 5 baselines. He extended it with a novel K=4 queue design for up to 5.9 pp extra cold-start reduction over the original K=3. Submitted to engrXiv." },
+  { keys: ["dermascan", "skin", "lesion", "ham10000", "medical", "cbam", "cnn", "grad-cam"], a: "DermaScan classifies 7 types of skin lesions using MobileNetV3, EfficientNet-B0 and ShuffleNetV2 with CBAM attention on HAM10000 (10,015 images). ShuffleNetV2 hit the best balanced accuracy (0.733) at just 1.39M params and 12ms CPU latency; EfficientNet-B0 led on AUC (0.931). Grad-CAM confirmed lesion-focused attention. There's a live Streamlit demo, deployable on edge devices." },
+  { keys: ["attention span", "optimizer", "eye", "mediapipe", "video"], a: "The Attention Span Optimizer tracks attention in real time with MediaPipe eye-tracking, feeds a PPO agent (Stable-Baselines3), and adapts video playback accordingly — with a live Streamlit dashboard. Built end-to-end by Anmol." },
+
+  // Skills
+  { keys: ["skill", "skills", "tech", "stack", "language", "languages", "know", "toolkit"], a: "Languages: Java, C, C++, Python, JavaScript, Bash, SQL. ML/Research: PyTorch, Reinforcement Learning (PPO/SAC), Transformers, MediaPipe, Computer Vision. Web: React, TypeScript, Tailwind CSS, Node.js, Express, Supabase, MongoDB. Tools: Git, GitHub, UiPath, Streamlit, Overleaf, Docker." },
+
+  // Experience — overview + individual roles
+  { keys: ["experience", "internship", "intern", "research intern"], a: "Research internships at IIT Patna (serverless scheduling + RL, under Dr. Rajiv Misra, May–Jul 2026) and IIIT Allahabad's DeLTA lab (medical image classification, under Dr. Shiv Ram Dubey, Jun 2026), plus Student Ambassador roles for Google Gemini and Adobe, and volunteer work with Sanchar Saathi." },
+  { keys: ["iit patna", "rajiv misra"], a: "At IIT Patna (May–Jul 2026, under Dr. Rajiv Misra), Anmol built TWASAC — a Transformer-Attention SAC scheduler cutting serverless cold-starts by 11.97–18.57 pp over CASR (co-authored, under IEEE Access review) — and independently reproduced and extended CASR with a novel K=4 queue analysis (submitted to engrXiv)." },
+  { keys: ["iiit allahabad", "delta lab", "shiv ram dubey"], a: "At IIIT Allahabad's DeLTA lab (Jun 2026, under Dr. Shiv Ram Dubey), Anmol built DermaScan — attention-augmented lightweight CNNs for skin-lesion classification on HAM10000, with a live Streamlit demo." },
+  { keys: ["ambassador", "google", "gemini student"], a: "Anmol is a Google Gemini Student Ambassador (May 2026 – present, GID: 6279), representing Google Gemini's student programs on campus and creating technical content." },
+  { keys: ["adobe"], a: "Anmol was an Adobe Student Ambassador (Sep 2025 – May 2026) — campus point of contact for Adobe initiatives, selected in the top 80 of 1,500+ applicants." },
+  { keys: ["sanchar", "dot", "telecommunications", "sanchar mitra", "sanchar saathi"], a: "Anmol is a Sanchar Mitra (Student Volunteer) with the Department of Telecommunications' Sanchar Saathi citizen-safety initiative, since Feb 2026." },
+
+  // Societies / clubs
+  { keys: ["mentor", "society", "societies", "club", "usc", "rpa", "uipath"], a: "Anmol is a Student Mentor at USC.KIIT (UiPath Student Community, Sep 2025 – May 2026), where he mentored 100+ students in RPA & automation using UiPath — earning the Dedicated RPA Mentor Award — and is UiPath Student Developer certified." },
+  { keys: ["mood indigo", "pr representative", "iit bombay"], a: "Anmol was PR Representative for KIIT University at Mood Indigo 2025, IIT Bombay (Sep–Dec 2025) — Asia's largest college cultural festival." },
+
+  // Publications
   { keys: ["publication", "paper", "papers", "published", "preprint", "ieee", "arxiv", "engrxiv"], a: "Three papers: TWASAC (co-authored, under IEEE Access review), a CASR reproduction study (submitted to engrXiv), and DermaScan (submitted to DeLTA lab, IIIT Allahabad)." },
-  { keys: ["ambassador", "google", "adobe", "gemini", "sanchar"], a: "Anmol is a Google Gemini Student Ambassador (2026–present) and was an Adobe Student Ambassador (top 80 of 1,500+). He's also a Sanchar Mitra volunteer with the Dept. of Telecommunications." },
-  { keys: ["mentor", "society", "societies", "club", "usc", "rpa", "uipath", "mood indigo"], a: "Anmol mentored 100+ students in RPA & automation as a Student Mentor at USC.KIIT (UiPath Student Community), earning the Dedicated RPA Mentor Award. He was also PR Rep for Mood Indigo 2025, IIT Bombay." },
-  { keys: ["certification", "certificate", "certified", "nptel", "mckinsey", "c++ course"], a: "Anmol is NPTEL-certified in Programming in Modern C++ (Elite, IIT Kharagpur) and completed the McKinsey.org Forward program." },
-  { keys: ["dsa", "leetcode", "competitive", "coding", "practice", "codechef", "codeforces", "rating"], a: "Anmol is an active competitive programmer — on LeetCode, CodeChef (3\u2605) and Codeforces (Expert) — and works through structured DSA in Java." },
+
+  // Achievements — general + specific
+  { keys: ["achievement", "achievements", "award", "awards"], a: "Highlights: 9.77 CGPA with a perfect 10.00 SGPA in Sem 2 (and the KIIT Merit Scholarship that came with it), 3 research papers authored/co-authored, top-80-of-1,500+ selection as an Adobe Student Ambassador, the Dedicated RPA Mentor Award for mentoring 100+ students, and an NCC Naval Wing 'A' Certificate." },
+  { keys: ["ncc", "naval"], a: "Anmol holds an NCC Naval Wing 'A' Certificate." },
+
+  // Certifications
+  { keys: ["certification", "certificate", "certified", "nptel", "modern c++"], a: "Anmol completed NPTEL's Programming in Modern C++ (Elite certification, IIT Kharagpur, Jan–Apr 2026, scored 62%)." },
+  { keys: ["mckinsey", "forward program"], a: "Anmol completed the McKinsey.org Forward program (Jun 2026), covering problem-solving frameworks, communication and digital-toolkit skills." },
+
+  // Coding profiles — overview + individual
+  { keys: ["dsa", "competitive", "coding", "practice", "rating"], a: "Anmol is an active competitive programmer — Expert-rated on Codeforces, 3\u2605 on CodeChef, and active on LeetCode and GitHub — alongside working through structured DSA in Java." },
+  { keys: ["leetcode"], a: "Anmol's LeetCode handle is @Cookscancook — linked in the Coding Profiles section." },
+  { keys: ["codechef"], a: "Anmol is 3\u2605 rated on CodeChef under @krishn4nmol." },
+  { keys: ["codeforces"], a: "Anmol holds an Expert rating on Codeforces under @Cookscancook." },
+  { keys: ["github"], a: "Anmol's GitHub is @Krishn4nmol — all his major projects (TWASAC, CASR, DermaScan, Attention Span Optimizer) are public there." },
+
+  // Hire / contact
   { keys: ["hire", "why", "strength", "good", "fit", "available", "opportunity", "opportunities", "job", "recruit"], a: "Yes — Anmol is open to SDE internships and roles. His edge: he spans systems, ML and full-stack, and turns research into things that actually ship. Reach out via the contact form, email, or phone below!" },
   { keys: ["resume", "cv", "download"], a: profile.resume ? `Grab Anmol's resume here: ${profile.resume}` : "The resume link is being added shortly — reach out via the contact form, email or phone and Anmol will send it over." },
   { keys: ["contact", "reach", "email", "phone", "call", "number", "linkedin", "connect", "message"], a: `You can reach Anmol by dropping a message on the contact form below, by email (${profile.email}), or by phone (${profile.phone}). He's also on GitHub and LinkedIn.` },
@@ -238,7 +279,7 @@ const chatKB = [
 const chatSuggestions = [
   "What are your best projects?",
   "Tell me about TWASAC",
-  "Are you open to opportunities?",
+  "What are your achievements?",
   "How can I contact Anmol?",
 ];
 
