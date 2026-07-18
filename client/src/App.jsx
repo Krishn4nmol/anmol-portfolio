@@ -22,7 +22,7 @@ const profile = {
   phoneTel: "+919304354160",
   github: "https://github.com/Krishn4nmol",
   linkedin: "https://linkedin.com/in/krishn4nmol",
-  resume: "", // <ADD later>
+  resume: "https://drive.google.com/file/d/1Gpdz3z93D8Oi3UWggNbMZxYW12u34Su9/view?usp=sharing",
   about:
     "I'm a third-year CSE student at KIIT University (CGPA 9.77) working where systems meet machine learning.",
   aboutBullets: [
