@@ -150,8 +150,8 @@ const ADMIN_CSS = `
 .admin-root{
   --bg:#06070a; --surface:#111417; --surface-2:#181c20;
   --line:#262a2e; --text:#f3f1ea; --muted:#a4a99f;
-  --primary:#34d399; --accent:#6dd3f5; --danger:#f2667a;
-  --grad:linear-gradient(120deg,#34d399 0%,#5ec8f2 52%,#a78bfa 100%);
+  --primary:#34d399; --accent:#86efc5; --danger:#f2667a;
+  --grad:linear-gradient(120deg,#34d399 0%,#a7f3d0 48%,#f27a96 100%);
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
   min-height:100vh;
 }

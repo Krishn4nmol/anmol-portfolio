@@ -362,7 +362,7 @@ function Starfield() {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tints = ["255,255,255", "255,255,255", "255,255,255", "125,211,252", "110,231,183"];
+    const tints = ["255,255,255", "255,255,255", "255,255,255", "167,243,208", "253,186,205"];
     let w, h, stars, shoot = null, raf, nextShoot = performance.now() + 4000;
 
     const init = () => {
@@ -835,8 +835,8 @@ const CSS = `
   --bg:#06070a; --surface:rgba(17,20,23,.66); --surface-2:rgba(24,28,32,.66);
   --panel:#0f1215; --alt:rgba(8,10,12,.5);
   --line:rgba(255,255,255,.09); --text:#f3f1ea; --muted:#a4a99f;
-  --primary:#34d399; --accent:#6dd3f5; --pop:#3ddc97;
-  --grad:linear-gradient(120deg,#34d399 0%,#5ec8f2 52%,#a78bfa 100%);
+  --primary:#34d399; --accent:#86efc5; --rose:#f27a96; --pop:#3ddc97;
+  --grad:linear-gradient(120deg,#34d399 0%,#a7f3d0 48%,#f27a96 100%);
   --shadow:0 10px 40px rgba(0,0,0,.5);
   --on-grad:#0a0c08;
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
@@ -846,8 +846,8 @@ const CSS = `
   --bg:#f8f6ef; --surface:#ffffff; --surface-2:#f1eee4;
   --panel:#ffffff; --alt:#ffffff;
   --line:#e4dfd0; --text:#1b1f1c; --muted:#656b64;
-  --primary:#0f9d6e; --accent:#0a7fae; --pop:#0f8f6b;
-  --grad:linear-gradient(120deg,#1fb585 0%,#2fa6dc 52%,#8267e8 100%);
+  --primary:#0f9d6e; --accent:#0b8f66; --rose:#c8365c; --pop:#0f8f6b;
+  --grad:linear-gradient(120deg,#1fb585 0%,#6fd3ad 48%,#e04c72 100%);
   --shadow:0 10px 40px rgba(40,50,30,.12);
   --on-grad:#0a0c08;
 }
@@ -855,9 +855,9 @@ const CSS = `
 .nebula{position:absolute;inset:-10%;
   background:
     radial-gradient(42% 38% at 12% 18%,rgba(52,211,153,.17),transparent 70%),
-    radial-gradient(38% 34% at 88% 72%,rgba(167,139,250,.17),transparent 70%),
-    radial-gradient(30% 28% at 70% 12%,rgba(94,200,242,.11),transparent 70%),
-    radial-gradient(34% 30% at 20% 90%,rgba(94,200,242,.08),transparent 70%)}
+    radial-gradient(38% 34% at 88% 72%,rgba(242,122,150,.15),transparent 70%),
+    radial-gradient(30% 28% at 70% 12%,rgba(52,211,153,.10),transparent 70%),
+    radial-gradient(34% 30% at 20% 90%,rgba(242,122,150,.07),transparent 70%)}
 .stars{position:absolute;inset:0;width:100%;height:100%}
 *{box-sizing:border-box;margin:0}
 a{color:inherit;text-decoration:none}
@@ -897,7 +897,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 .section{padding:88px 0}
 .section.alt{background:var(--alt)}
-.label{font-family:'JetBrains Mono';font-size:.82rem;color:var(--accent);margin-bottom:12px}
+.label{font-family:'JetBrains Mono';font-size:.82rem;color:var(--rose);margin-bottom:12px}
 .h2{font-family:'Space Grotesk';font-weight:600;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:26px}
 .prose{color:var(--muted);font-size:1.05rem;max-width:640px}
 
@@ -932,7 +932,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .proj-bullets li{position:relative;padding-left:18px;color:var(--muted);font-size:.88rem;line-height:1.5}
 .proj-bullets li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
 .proj-tags{display:flex;gap:6px;margin-top:12px}
-.pill{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+.pill{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--rose);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
 
 .timeline{position:relative;margin-top:8px;padding-left:4px}
 .tl-item{position:relative;padding:0 0 30px 34px;border-left:2px solid var(--line)}
@@ -941,7 +941,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:var(--surface);border:2px solid var(--primary);color:var(--accent)}
 .tl-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tl-row h3{font-family:'Space Grotesk';font-size:1.1rem;font-weight:600}
-.tl-period{font-family:'JetBrains Mono';font-size:.78rem;color:var(--accent)}
+.tl-period{font-family:'JetBrains Mono';font-size:.78rem;color:var(--rose)}
 .tl-org{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
 .tl-body ul{padding-left:18px;color:var(--muted);font-size:.9rem}
 .tl-body li{margin-bottom:4px}
@@ -966,7 +966,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .edu-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .edu-row span{font-family:'JetBrains Mono';font-size:.76rem;color:var(--muted)}
 .edu-item p{color:var(--muted);font-size:.88rem;margin:2px 0}
-.edu-note{font-size:.8rem;color:var(--accent);font-family:'JetBrains Mono'}
+.edu-note{font-size:.8rem;color:var(--rose);font-family:'JetBrains Mono'}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .profile-inner{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.2s}
 .section.alt .profile-inner{background:var(--surface-2)}
@@ -999,7 +999,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .cert-head svg{color:var(--accent);flex-shrink:0}
 .cert-head h3{font-family:'Space Grotesk';font-size:1.02rem;font-weight:600}
 .cert-prov{color:var(--muted);font-size:.85rem}
-.cert-note{font-family:'JetBrains Mono';font-size:.7rem;color:var(--accent)}
+.cert-note{font-family:'JetBrains Mono';font-size:.7rem;color:var(--rose)}
 .cert-link{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--accent);border:1px solid var(--line);border-radius:9px;padding:8px 12px;flex-shrink:0;transition:.2s}
 .cert-link:hover{border-color:var(--primary);background:var(--surface)}
 
@@ -1027,7 +1027,7 @@ a.contact-line:hover{color:var(--text)}
 
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:60;display:flex;align-items:center;gap:8px;
   padding:13px 18px;border-radius:30px;background:var(--grad);color:var(--on-grad);font-weight:600;font-size:.9rem;
-  box-shadow:0 8px 30px rgba(94,200,242,.30);transition:.25s}
+  box-shadow:0 8px 30px rgba(242,122,150,.28);transition:.25s}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
 .chat-panel{position:fixed;bottom:24px;right:24px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 48px));
