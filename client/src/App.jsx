@@ -20,9 +20,7 @@ const profile = {
   about:
     "I'm a third-year CSE student at KIIT University (CGPA 9.77) working where systems meet machine learning.",
   aboutBullets: [
-    "AI Engineering Intern at Toa Software, Japan, with Japanese language training (Zenken N5 certified)",
-    "Systems & ML researcher: serverless scheduling with RL",
-    "Medical image classification",
+    "Systems & ML researcher",
     "Full-stack developer and DSA enthusiast",
     "Focused on turning research into deployable, real-world software",
   ],
@@ -114,7 +112,7 @@ const experience = [
     org: "Toa Software Co., Ltd. · Yonago, Tottori, Japan · Tottori Prefectural Government × Zenken programme",
     period: "Dec 2026",
     points: [
-      "Selected as one of the final 2 students from KIIT University for this internship, after a 4-month Japanese language programme with Zenken (studied up to N4 level, Zenken N5 certified).",
+      "Selected as one of the final 2 students from KIIT University for this internship, after a Japanese language programme with Zenken (Aug – Dec 2026, studied up to N4 level, Zenken N5 certified).",
       "Built a fully local, bilingual (English/Japanese) RAG chatbot for Tottori tourism with cited answers, using Qwen3-Embedding-0.6B, Qwen3-4B-Instruct (Ollama), ChromaDB, FastAPI and Streamlit over 10 PDFs and 27 web sources (216 chunks).",
       "Diagnosed model reloading and GPU memory contention on a CPU-bound machine, cutting answer time from 40–100 s to 15–60 s; passed 18/18 automated functional and error-handling tests.",
       "Worked in a Japanese team with a daily branch and pull-request review workflow, Ho-Ren-So (report, inform, consult), daily reports in Japanese, and delivered the final presentation in Japanese.",
@@ -203,7 +201,7 @@ const societies = [
 const achievements = [
   "CGPA 9.77 in B.Tech CSE at KIIT, including a perfect 10.00 SGPA in the 2nd semester",
   "Selected as one of the final 2 KIIT students for the Tottori Prefectural Government × Zenken AI internship at Toa Software, Japan",
-  "Zenken N5 certified after a 4-month Japanese language programme (studied up to N4 level)",
+  "Zenken N5 certified after a Japanese language programme (Aug – Dec 2026, studied up to N4 level)",
   "Authored/co-authored 3 research papers on serverless RL and medical imaging (1 under IEEE Access review, 1 submitted to engrXiv, and 1 submitted to DeLTA lab, IIIT Allahabad)",
   "Selected in the top 80 of 1,500+ students as an Adobe Student Ambassador",
   "Mentored 100+ students in RPA & automation and earned the Dedicated RPA Mentor Award",
@@ -224,7 +222,7 @@ const semesters = [
 ];
 
 const certifications = [
-  { name: "Zenken Japanese Language Programme", provider: "Zenken × Tottori Prefectural Government", note: "4 months · up to N4 level · Zenken N5 certified", url: "" },
+  { name: "Zenken Japanese Language Programme", provider: "Zenken × Tottori Prefectural Government", note: "Aug – Dec 2026 · up to N4 level · Zenken N5 certified", url: "" },
   { name: "Programming in Modern C++", provider: "NPTEL · IIT Kharagpur (Elite)", note: "Jan–Apr 2026 · Score 62%", url: "https://drive.google.com/file/d/1kRrQnQQ9xMiruXCxLlt6iwSzyOSB-OVA/view?usp=drivesdk" },
   { name: "McKinsey Forward Program", provider: "McKinsey.org", note: "Jun 2026", url: "https://drive.google.com/file/d/1tc24xObwRXtfVLwqqE3RMG8tpAuJmUf8/view?usp=drivesdk" },
 ];
@@ -258,8 +256,8 @@ const chatKB = [
   { keys: ["skill", "skills", "tech", "stack", "programming", "programming language", "programming languages", "know", "toolkit"], a: "Languages: Java, C, C++, Python, JavaScript, Bash, SQL. ML/Research: PyTorch, Reinforcement Learning (PPO/SAC), Transformers, MediaPipe, Computer Vision, RAG, local LLMs (Ollama, Qwen3). Web and data: React, TypeScript, Tailwind CSS, Node.js, Express, FastAPI, Supabase, MongoDB, ChromaDB. Tools: Git, GitHub, UiPath, Streamlit, Overleaf, Docker." },
 
   { keys: ["experience", "internship", "intern", "research intern"], a: "Anmol was an AI Engineering Intern at Toa Software in Yonago, Japan (Dec 2026), and did research internships at IIT Patna (serverless scheduling + RL, under Dr. Rajiv Misra, May–Jul 2026) and IIIT Allahabad's DeLTA lab (medical image classification, under Dr. Shiv Ram Dubey, Jun 2026). He is also a Google Gemini Student Ambassador, was an Adobe Student Ambassador, and volunteers with Sanchar Saathi." },
-  { keys: ["toa", "toa software", "tottori", "yonago", "japan", "japan internship", "internship in japan", "ai engineering intern"], w: 3, a: "In Dec 2026 Anmol was an AI Engineering Intern at Toa Software Co., Ltd. in Yonago, Tottori, Japan, through the Tottori Prefectural Government × Zenken international internship programme. He was selected as one of the final 2 students from KIIT University, after a 4-month Japanese language programme. He built a fully local bilingual RAG chatbot for Tottori tourism, cut its answer time from 40–100 s to 15–60 s, and worked in a Japanese team with daily pull-request reviews, daily reports in Japanese, and a final presentation delivered in Japanese." },
-  { keys: ["japanese", "zenken", "n5", "n4", "jlpt", "speak", "languages", "foreign language", "japanese level", "n5 certified", "certified in japanese"], w: 3, a: "Anmol completed a 4-month Japanese language programme with Zenken, studying up to N4 level, and passed the Zenken N5 exam (Zenken N5 certified). He used Japanese at work during his Toa Software internship: daily reports and the final presentation were in Japanese. For programming languages, ask about his skills." },
+  { keys: ["toa", "toa software", "tottori", "yonago", "japan", "japan internship", "internship in japan", "ai engineering intern"], w: 3, a: "In Dec 2026 Anmol was an AI Engineering Intern at Toa Software Co., Ltd. in Yonago, Tottori, Japan, through the Tottori Prefectural Government × Zenken international internship programme. He was selected as one of the final 2 students from KIIT University, after a Japanese language programme with Zenken (Aug – Dec 2026). He built a fully local bilingual RAG chatbot for Tottori tourism, cut its answer time from 40–100 s to 15–60 s, and worked in a Japanese team with daily pull-request reviews, daily reports in Japanese, and a final presentation delivered in Japanese." },
+  { keys: ["japanese", "zenken", "n5", "n4", "jlpt", "speak", "languages", "foreign language", "japanese level", "n5 certified", "certified in japanese"], w: 3, a: "Anmol completed a Japanese language programme with Zenken (Aug – Dec 2026), studying up to N4 level, and passed the Zenken N5 exam (Zenken N5 certified). He used Japanese at work during his Toa Software internship: daily reports and the final presentation were in Japanese. For programming languages, ask about his skills." },
   { keys: ["work culture", "ho-ren-so", "horenso", "japanese team", "pull request", "team"], w: 3, a: "At Toa Software, Anmol worked the Japanese way: morning and evening meetings, Ho-Ren-So (report, inform, consult), a daily branch and pull-request review workflow, daily reports in Japanese, and a final presentation in Japanese." },
   { keys: ["iit patna", "rajiv misra"], a: "At IIT Patna (May–Jul 2026, under Dr. Rajiv Misra), Anmol built TWASAC, a Transformer-Attention SAC scheduler that cuts serverless cold-starts by 11.97–18.57 pp over CASR (co-authored, under IEEE Access review), and independently reproduced and extended CASR with a novel K=4 queue analysis (submitted to engrXiv)." },
   { keys: ["iiit allahabad", "delta lab", "shiv ram dubey"], a: "At IIIT Allahabad's DeLTA lab (Jun 2026, under Dr. Shiv Ram Dubey), Anmol built DermaScan, attention-augmented lightweight CNNs for skin-lesion classification on HAM10000, with a live Streamlit demo." },
@@ -275,7 +273,7 @@ const chatKB = [
   { keys: ["achievement", "achievements", "award", "awards", "selected"], a: "Highlights: selected as one of the final 2 KIIT students for the Tottori Prefectural Government × Zenken internship at Toa Software, Japan; Zenken N5 certified; 9.77 CGPA with a perfect 10.00 SGPA in Sem 2 (and the KIIT Merit Scholarship that came with it); 3 research papers authored/co-authored; top 80 of 1,500+ as an Adobe Student Ambassador; the Dedicated RPA Mentor Award for mentoring 100+ students; and an NCC Naval Wing 'A' Certificate." },
   { keys: ["ncc", "naval"], a: "Anmol holds an NCC Naval Wing 'A' Certificate." },
 
-  { keys: ["certification", "certificate", "certified", "nptel", "modern c++"], a: "Certifications: Zenken N5 (Japanese language, after a 4-month programme studying up to N4 level), NPTEL Programming in Modern C++ (Elite, IIT Kharagpur, Jan–Apr 2026, 62%), the McKinsey Forward Program (Jun 2026), and UiPath Student Developer." },
+  { keys: ["certification", "certificate", "certified", "nptel", "modern c++"], a: "Certifications: Zenken N5 (Japanese language, in a programme running Aug – Dec 2026, studying up to N4 level), NPTEL Programming in Modern C++ (Elite, IIT Kharagpur, Jan–Apr 2026, 62%), the McKinsey Forward Program (Jun 2026), and UiPath Student Developer." },
   { keys: ["mckinsey", "forward program"], a: "Anmol completed the McKinsey.org Forward program (Jun 2026), covering problem-solving frameworks, communication and digital-toolkit skills." },
 
   { keys: ["dsa", "competitive", "coding", "practice", "rating"], a: "Anmol is an active competitive programmer: Expert-rated on Codeforces, 3\u2605 on CodeChef, and active on LeetCode and GitHub, alongside working through structured DSA in Java." },
@@ -761,30 +759,44 @@ export default function Portfolio() {
 function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState("idle");
+  const [errMsg, setErrMsg] = useState("");
 
   const API = import.meta.env.VITE_API_URL || "";
 
   const submit = async () => {
     if (!form.name || !form.email || !form.message) return;
     setStatus("sending");
+    setErrMsg("");
+    const ctrl = new AbortController();
+    const abort = setTimeout(() => ctrl.abort(), 90000);
+    const slow = setTimeout(() => setStatus((v) => (v === "sending" ? "waking" : v)), 5000);
     try {
       const res = await fetch(`${API}/api/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+        signal: ctrl.signal,
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || `Server responded with ${res.status}`);
+      }
       setStatus("sent");
       setForm({ name: "", email: "", message: "", website: "" });
       setTimeout(() => setStatus("idle"), 4000);
     } catch (e) {
+      setErrMsg(e.name === "AbortError" ? "The server took too long to respond." : e.message === "Failed to fetch" ? "Could not reach the server." : e.message);
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
+      setTimeout(() => setStatus("idle"), 12000);
+    } finally {
+      clearTimeout(abort);
+      clearTimeout(slow);
     }
   };
 
   const btnText =
     status === "sending" ? "Sending…" :
+    status === "waking" ? "Waking up the server, one moment…" :
     status === "sent" ? "Sent, thank you!" :
     status === "error" ? "Try again" : "Send message";
 
@@ -808,11 +820,11 @@ function ContactSection() {
               onChange={(e) => setForm({ ...form, website: e.target.value })}
               style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
             />
-            <button className="btn primary full" onClick={submit} disabled={status === "sending"}>
+            <button className="btn primary full" onClick={submit} disabled={status === "sending" || status === "waking"}>
               <Send size={16} /> {btnText}
             </button>
             {status === "sent" && <p className="sent-note">Thanks, your message was saved. Anmol will get back to you.</p>}
-            {status === "error" && <p className="sent-note" style={{ color: "#f2667a" }}>Couldn't send right now. Please email or call instead.</p>}
+            {status === "error" && <p className="sent-note" style={{ color: "#f2667a" }}>{errMsg || "Couldn't send right now."} Please email or call instead.</p>}
           </Reveal>
 
           <Reveal delay={200} className="contact-side">
