@@ -362,7 +362,7 @@ function Starfield() {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tints = ["255,255,255", "255,255,255", "255,255,255", "246,196,83", "110,231,183"];
+    const tints = ["255,255,255", "255,255,255", "255,255,255", "125,211,252", "110,231,183"];
     let w, h, stars, shoot = null, raf, nextShoot = performance.now() + 4000;
 
     const init = () => {
@@ -812,7 +812,7 @@ function ContactSection() {
               <Send size={16} /> {btnText}
             </button>
             {status === "sent" && <p className="sent-note">Thanks, your message was saved. Anmol will get back to you.</p>}
-            {status === "error" && <p className="sent-note" style={{ color: "var(--pop)" }}>Couldn't send right now. Please email or call instead.</p>}
+            {status === "error" && <p className="sent-note" style={{ color: "#f2667a" }}>Couldn't send right now. Please email or call instead.</p>}
           </Reveal>
 
           <Reveal delay={200} className="contact-side">
@@ -835,8 +835,8 @@ const CSS = `
   --bg:#06070a; --surface:rgba(17,20,23,.66); --surface-2:rgba(24,28,32,.66);
   --panel:#0f1215; --alt:rgba(8,10,12,.5);
   --line:rgba(255,255,255,.09); --text:#f3f1ea; --muted:#a4a99f;
-  --primary:#34d399; --accent:#f6c453; --pop:#3ddc97; --red:#f0556a;
-  --grad:linear-gradient(120deg,#34d399 0%,#f6c453 52%,#f0556a 100%);
+  --primary:#34d399; --accent:#6dd3f5; --pop:#3ddc97;
+  --grad:linear-gradient(120deg,#34d399 0%,#5ec8f2 52%,#a78bfa 100%);
   --shadow:0 10px 40px rgba(0,0,0,.5);
   --on-grad:#0a0c08;
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
@@ -846,8 +846,8 @@ const CSS = `
   --bg:#f8f6ef; --surface:#ffffff; --surface-2:#f1eee4;
   --panel:#ffffff; --alt:#ffffff;
   --line:#e4dfd0; --text:#1b1f1c; --muted:#656b64;
-  --primary:#0f9d6e; --accent:#a8740a; --pop:#0f8f6b; --red:#c93a4e;
-  --grad:linear-gradient(120deg,#25b886 0%,#e5b030 52%,#e0485c 100%);
+  --primary:#0f9d6e; --accent:#0a7fae; --pop:#0f8f6b;
+  --grad:linear-gradient(120deg,#1fb585 0%,#2fa6dc 52%,#8267e8 100%);
   --shadow:0 10px 40px rgba(40,50,30,.12);
   --on-grad:#0a0c08;
 }
@@ -855,9 +855,9 @@ const CSS = `
 .nebula{position:absolute;inset:-10%;
   background:
     radial-gradient(42% 38% at 12% 18%,rgba(52,211,153,.17),transparent 70%),
-    radial-gradient(38% 34% at 88% 72%,rgba(240,85,106,.15),transparent 70%),
-    radial-gradient(30% 28% at 70% 12%,rgba(246,196,83,.10),transparent 70%),
-    radial-gradient(34% 30% at 20% 90%,rgba(246,196,83,.07),transparent 70%)}
+    radial-gradient(38% 34% at 88% 72%,rgba(167,139,250,.17),transparent 70%),
+    radial-gradient(30% 28% at 70% 12%,rgba(94,200,242,.11),transparent 70%),
+    radial-gradient(34% 30% at 20% 90%,rgba(94,200,242,.08),transparent 70%)}
 .stars{position:absolute;inset:0;width:100%;height:100%}
 *{box-sizing:border-box;margin:0}
 a{color:inherit;text-decoration:none}
@@ -1027,7 +1027,7 @@ a.contact-line:hover{color:var(--text)}
 
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:60;display:flex;align-items:center;gap:8px;
   padding:13px 18px;border-radius:30px;background:var(--grad);color:var(--on-grad);font-weight:600;font-size:.9rem;
-  box-shadow:0 8px 30px rgba(246,196,83,.30);transition:.25s}
+  box-shadow:0 8px 30px rgba(94,200,242,.30);transition:.25s}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
 .chat-panel{position:fixed;bottom:24px;right:24px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 48px));

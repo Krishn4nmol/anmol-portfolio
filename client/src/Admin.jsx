@@ -150,8 +150,8 @@ const ADMIN_CSS = `
 .admin-root{
   --bg:#06070a; --surface:#111417; --surface-2:#181c20;
   --line:#262a2e; --text:#f3f1ea; --muted:#a4a99f;
-  --primary:#34d399; --accent:#f6c453; --danger:#f5716a;
-  --grad:linear-gradient(120deg,#34d399 0%,#f6c453 52%,#f0556a 100%);
+  --primary:#34d399; --accent:#6dd3f5; --danger:#f2667a;
+  --grad:linear-gradient(120deg,#34d399 0%,#5ec8f2 52%,#a78bfa 100%);
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
   min-height:100vh;
 }
@@ -183,7 +183,7 @@ const ADMIN_CSS = `
 .spin{animation:spin 0.9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.admin-error-banner{display:flex;align-items:center;gap:8px;background:rgba(245,113,106,.1);border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px 16px;font-size:.85rem;margin-bottom:20px}
+.admin-error-banner{display:flex;align-items:center;gap:8px;background:rgba(242,102,122,.1);border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px 16px;font-size:.85rem;margin-bottom:20px}
 
 .admin-empty{text-align:center;color:var(--muted);padding:60px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:.9rem}
 .admin-empty svg{color:var(--line)}
