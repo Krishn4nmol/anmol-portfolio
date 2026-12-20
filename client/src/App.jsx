@@ -6,12 +6,6 @@ import {
   Wrench, Layout, Terminal, Users, BadgeCheck,
 } from "lucide-react";
 
-/* ============================================================================
-   PORTFOLIO — Anmol Krishna
-   ============================================================================ */
-
-/* ---------------------------------- DATA ---------------------------------- */
-
 const profile = {
   firstName: "Anmol",
   lastName: "Krishna",
@@ -26,7 +20,8 @@ const profile = {
   about:
     "I'm a third-year CSE student at KIIT University (CGPA 9.77) working where systems meet machine learning.",
   aboutBullets: [
-    "Systems & ML researcher — serverless scheduling with RL",
+    "AI Engineering Intern at Toa Software, Japan, with Japanese language training (Zenken N5 certified)",
+    "Systems & ML researcher: serverless scheduling with RL",
     "Medical image classification",
     "Full-stack developer and DSA enthusiast",
     "Focused on turning research into deployable, real-world software",
@@ -35,16 +30,30 @@ const profile = {
 
 const skills = [
   { group: "Languages", icon: Code2, items: ["Java", "C", "C++", "Python", "JavaScript", "Bash", "SQL"] },
-  { group: "ML / Research", icon: Cpu, items: ["PyTorch", "Reinforcement Learning (PPO/SAC)", "Transformers", "MediaPipe", "Computer Vision"] },
+  { group: "ML / Research", icon: Cpu, items: ["PyTorch", "Reinforcement Learning (PPO/SAC)", "Transformers", "MediaPipe", "Computer Vision", "RAG", "Local LLMs (Ollama, Qwen3)"] },
   { group: "Frontend", icon: Layout, items: ["React", "TypeScript", "Tailwind CSS", "HTML", "CSS"] },
-  { group: "Backend / Data", icon: Terminal, items: ["Node.js", "Express", "Supabase", "MongoDB"] },
+  { group: "Backend / Data", icon: Terminal, items: ["Node.js", "Express", "FastAPI", "Supabase", "MongoDB", "ChromaDB"] },
   { group: "Tools", icon: Wrench, items: ["Git", "GitHub", "UiPath", "Streamlit", "Overleaf", "Docker"] },
 ];
 
 const projects = [
   {
+    name: "Tottori Tourism RAG Chatbot",
+    blurb: "Fully local, bilingual (English/Japanese) RAG chatbot for Tottori's food, sightseeing, onsen and culture, with cited answers.",
+    status: "Internship project · Toa Software, Japan",
+    bullets: [
+      "Runs entirely on an office PC with no cloud: Qwen3 models via Ollama, ChromaDB retrieval over 10 PDFs and 27 web sources (216 chunks), FastAPI backend and Streamlit chat interface.",
+      "Found and fixed model reloading and GPU memory contention on a CPU-bound machine, cutting answer time from 40–100 s to 15–60 s.",
+      "Passed 18/18 automated functional and error-handling tests; every answer links back to its official source.",
+    ],
+    tech: ["Python", "Ollama", "Qwen3", "ChromaDB", "FastAPI", "Streamlit"],
+    tags: ["AI Engineering", "RAG"],
+    github: "",
+    live: "",
+  },
+  {
     name: "TWASAC",
-    blurb: "Transformer-Attention Soft Actor-Critic for serverless cold-start mitigation — an improvement over CASR.",
+    blurb: "Transformer-Attention Soft Actor-Critic for serverless cold-start mitigation, an improvement over CASR.",
     status: "Under review · IEEE Access",
     bullets: [
       "Cut cold-start rate by 11.97–18.57 pp over the CASR baseline across 7 random seeds, with cross-seed std of just 0.09–0.24 pp.",
@@ -101,6 +110,18 @@ const projects = [
 
 const experience = [
   {
+    role: "AI Engineering Intern",
+    org: "Toa Software Co., Ltd. · Yonago, Tottori, Japan · Tottori Prefectural Government × Zenken programme",
+    period: "Dec 2026",
+    points: [
+      "Selected as one of the final 2 students from KIIT University for this internship, after a 4-month Japanese language programme with Zenken (studied up to N4 level, Zenken N5 certified).",
+      "Built a fully local, bilingual (English/Japanese) RAG chatbot for Tottori tourism with cited answers, using Qwen3-Embedding-0.6B, Qwen3-4B-Instruct (Ollama), ChromaDB, FastAPI and Streamlit over 10 PDFs and 27 web sources (216 chunks).",
+      "Diagnosed model reloading and GPU memory contention on a CPU-bound machine, cutting answer time from 40–100 s to 15–60 s; passed 18/18 automated functional and error-handling tests.",
+      "Worked in a Japanese team with a daily branch and pull-request review workflow, Ho-Ren-So (report, inform, consult), daily reports in Japanese, and delivered the final presentation in Japanese.",
+    ],
+    links: [],
+  },
+  {
     role: "Research Intern",
     org: "IIT Patna · Dr. Rajiv Misra",
     period: "May – Jul 2026",
@@ -156,7 +177,7 @@ const experience = [
 const societies = [
   {
     role: "Student Mentor",
-    org: "USC.KIIT — UiPath Student Community",
+    org: "USC.KIIT · UiPath Student Community",
     period: "Sep 2025 – May 2026",
     points: [
       "Mentored 100+ students in RPA & automation using UiPath (Domain: RPA & AI).",
@@ -180,10 +201,12 @@ const societies = [
 ];
 
 const achievements = [
-  "CGPA 9.77 in B.Tech CSE at KIIT — including a perfect 10.00 SGPA in the 2nd semester",
+  "CGPA 9.77 in B.Tech CSE at KIIT, including a perfect 10.00 SGPA in the 2nd semester",
+  "Selected as one of the final 2 KIIT students for the Tottori Prefectural Government × Zenken AI internship at Toa Software, Japan",
+  "Zenken N5 certified after a 4-month Japanese language programme (studied up to N4 level)",
   "Authored/co-authored 3 research papers on serverless RL and medical imaging (1 under IEEE Access review, 1 submitted to engrXiv, and 1 submitted to DeLTA lab, IIIT Allahabad)",
   "Selected in the top 80 of 1,500+ students as an Adobe Student Ambassador",
-  "Mentored 100+ students in RPA & automation — earned the Dedicated RPA Mentor Award",
+  "Mentored 100+ students in RPA & automation and earned the Dedicated RPA Mentor Award",
   "NCC Naval Wing 'A' Certificate holder",
 ];
 
@@ -201,6 +224,7 @@ const semesters = [
 ];
 
 const certifications = [
+  { name: "Zenken Japanese Language Programme", provider: "Zenken × Tottori Prefectural Government", note: "4 months · up to N4 level · Zenken N5 certified", url: "" },
   { name: "Programming in Modern C++", provider: "NPTEL · IIT Kharagpur (Elite)", note: "Jan–Apr 2026 · Score 62%", url: "https://drive.google.com/file/d/1kRrQnQQ9xMiruXCxLlt6iwSzyOSB-OVA/view?usp=drivesdk" },
   { name: "McKinsey Forward Program", provider: "McKinsey.org", note: "Jun 2026", url: "https://drive.google.com/file/d/1tc24xObwRXtfVLwqqE3RMG8tpAuJmUf8/view?usp=drivesdk" },
 ];
@@ -212,78 +236,66 @@ const codingProfiles = [
   { name: "Codeforces", handle: "@Cookscancook", rating: "Expert", url: "https://codeforces.com/profile/Cookscancook" },
 ];
 
-/* Chatbot knowledge base — every answer below is cross-checked against the
-   data arrays above (experience, societies, achievements, education,
-   semesters, certifications, codingProfiles) so nothing here drifts from
-   what's actually shown on the page. */
 const chatKB = [
-  { keys: ["hi", "hello", "hey", "yo"], a: "Hey! I'm Anmol's assistant. Ask me about his projects, research, skills, experience, achievements, education, or how to reach him." },
+  { keys: ["hi", "hello", "hey", "yo"], a: "Hey! I'm Anmol's assistant. Ask me about his projects, research, internships, skills, achievements, education, or how to reach him." },
   { keys: ["who", "about", "yourself", "introduce", "background"], a: profile.about },
 
-  // Education — general + KIIT + schools
   { keys: ["study", "college", "university", "kiit", "degree", "education"], a: "Anmol is a third-year B.Tech CSE student at Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar (2024–2028), currently holding a 9.77 CGPA." },
   { keys: ["cgpa", "gpa", "overall grade"], a: "Anmol's current CGPA is 9.77, built up over 4 semesters with SGPAs of 9.85, 10.00, 9.62 and 9.63." },
-  { keys: ["sgpa", "semester", "sem 1", "sem 2", "sem 3", "sem 4", "marksheet", "grade report"], a: "Semester-wise: Sem 1 — 9.85 SGPA / 9.85 CGPA. Sem 2 — 10.00 SGPA / 9.93 CGPA (also earned him the KIIT Merit Scholarship). Sem 3 — 9.62 SGPA / 9.82 CGPA. Sem 4 — 9.63 SGPA / 9.77 CGPA. All official marksheets are linked in the Academic Record section." },
+  { keys: ["sgpa", "semester", "sem 1", "sem 2", "sem 3", "sem 4", "marksheet", "grade report"], a: "Semester-wise: Sem 1: 9.85 SGPA / 9.85 CGPA. Sem 2: 10.00 SGPA / 9.93 CGPA (this also earned him the KIIT Merit Scholarship). Sem 3: 9.62 SGPA / 9.82 CGPA. Sem 4: 9.63 SGPA / 9.77 CGPA. All official marksheets are linked in the Academic Record section." },
   { keys: ["scholarship", "merit"], a: "Anmol was awarded the KIIT Merit Scholarship for securing a 9.93 CGPA and a perfect 10.00 SGPA in his 2nd semester." },
   { keys: ["class 12", "class xii", "12th", "senior secondary", "holy mission"], a: "Anmol scored 84.20% in Class XII (CBSE) from Holy Mission Secondary School, Patna, in 2024." },
   { keys: ["class 10", "class x", "10th", "matriculation", "loyola"], a: "Anmol scored 97.00% in Class X (CBSE) from Loyola High School, Patna, in 2022." },
   { keys: ["course", "courses", "subjects", "curriculum", "matlab"], a: "Key coursework spans Data Structures, Automata Theory & Formal Languages, Operating Systems, DBMS, OOP with Java, Computer Organization & Architecture, Discrete Mathematics, Probability & Statistics, Digital Systems Design, and MATLAB Applications." },
 
-  // Projects — overview + each one individually
-  { keys: ["project", "projects", "built", "made", "work on"], a: "Highlights: TWASAC (Transformer-SAC serverless scheduler, under IEEE Access review), a CASR reproduction study (submitted to engrXiv), DermaScan (medical-image classification, live demo), and an Attention Span Optimizer. Ask about any one!" },
+  { keys: ["project", "projects", "built", "made", "work on"], a: "Highlights: a fully local bilingual RAG chatbot for Tottori tourism (built at Toa Software, Japan), TWASAC (Transformer-SAC serverless scheduler, under IEEE Access review), a CASR reproduction study (submitted to engrXiv), DermaScan (medical-image classification, live demo), and an Attention Span Optimizer. Ask about any one!" },
   { keys: ["twasac", "cold start", "soft actor", "sac", "transformer"], a: "TWASAC is Anmol's Transformer-Attention Soft Actor-Critic scheduler (an improvement over CASR). It cuts serverless cold-starts by 11.97–18.57 pp over the baseline across 7 seeds (std just 0.09–0.24 pp), lifts container utilization 98–214%, cuts carbon emissions 10.4–16.8%, and is statistically validated (p < 0.001, Cohen's d > 3.0). Currently under IEEE Access review." },
   { keys: ["casr", "reproduction", "scheduling", "w-tinylfu", "queue", "ppo", "k=4"], a: "Anmol independently re-implemented the CASR serverless scheduler in Python (W-TinyLFU S-Cache + PPO agent), verified on 1,332,032 real Azure Functions 2019 invocations against 5 baselines. He extended it with a novel K=4 queue design for up to 5.9 pp extra cold-start reduction over the original K=3. Submitted to engrXiv." },
   { keys: ["dermascan", "skin", "lesion", "ham10000", "medical", "cbam", "cnn", "grad-cam"], a: "DermaScan classifies 7 types of skin lesions using MobileNetV3, EfficientNet-B0 and ShuffleNetV2 with CBAM attention on HAM10000 (10,015 images). ShuffleNetV2 hit the best balanced accuracy (0.733) at just 1.39M params and 12ms CPU latency; EfficientNet-B0 led on AUC (0.931). Grad-CAM confirmed lesion-focused attention. There's a live Streamlit demo, deployable on edge devices." },
-  { keys: ["attention span", "optimizer", "eye", "mediapipe", "video"], a: "The Attention Span Optimizer tracks attention in real time with MediaPipe eye-tracking, feeds a PPO agent (Stable-Baselines3), and adapts video playback accordingly — with a live Streamlit dashboard. Built end-to-end by Anmol." },
+  { keys: ["attention span", "optimizer", "eye", "mediapipe", "video"], a: "The Attention Span Optimizer tracks attention in real time with MediaPipe eye-tracking, feeds a PPO agent (Stable-Baselines3), and adapts video playback accordingly, with a live Streamlit dashboard. Built end-to-end by Anmol." },
+  { keys: ["rag", "rag chatbot", "retrieval", "tourism", "chromadb", "ollama", "qwen", "fastapi", "local llm", "tottori chatbot", "tottori project", "tottori rag", "response time", "faster", "performance"], w: 3, a: "At Toa Software, Anmol built a fully local, bilingual (English/Japanese) RAG chatbot for Tottori tourism. It answers questions about food, sightseeing, onsen and culture with citations to official sources, using 10 PDFs and 27 web sources (216 chunks), Qwen3-Embedding-0.6B and Qwen3-4B-Instruct via Ollama, ChromaDB, FastAPI and Streamlit. It runs entirely on the office PC with no cloud. He also fixed model reloading and GPU memory contention, cutting answer time from 40–100 s to 15–60 s, and it passed 18/18 automated tests." },
 
-  // Skills
-  { keys: ["skill", "skills", "tech", "stack", "language", "languages", "know", "toolkit"], a: "Languages: Java, C, C++, Python, JavaScript, Bash, SQL. ML/Research: PyTorch, Reinforcement Learning (PPO/SAC), Transformers, MediaPipe, Computer Vision. Web: React, TypeScript, Tailwind CSS, Node.js, Express, Supabase, MongoDB. Tools: Git, GitHub, UiPath, Streamlit, Overleaf, Docker." },
+  { keys: ["skill", "skills", "tech", "stack", "programming", "programming language", "programming languages", "know", "toolkit"], a: "Languages: Java, C, C++, Python, JavaScript, Bash, SQL. ML/Research: PyTorch, Reinforcement Learning (PPO/SAC), Transformers, MediaPipe, Computer Vision, RAG, local LLMs (Ollama, Qwen3). Web and data: React, TypeScript, Tailwind CSS, Node.js, Express, FastAPI, Supabase, MongoDB, ChromaDB. Tools: Git, GitHub, UiPath, Streamlit, Overleaf, Docker." },
 
-  // Experience — overview + individual roles
-  { keys: ["experience", "internship", "intern", "research intern"], a: "Research internships at IIT Patna (serverless scheduling + RL, under Dr. Rajiv Misra, May–Jul 2026) and IIIT Allahabad's DeLTA lab (medical image classification, under Dr. Shiv Ram Dubey, Jun 2026), plus Student Ambassador roles for Google Gemini and Adobe, and volunteer work with Sanchar Saathi." },
-  { keys: ["iit patna", "rajiv misra"], a: "At IIT Patna (May–Jul 2026, under Dr. Rajiv Misra), Anmol built TWASAC — a Transformer-Attention SAC scheduler cutting serverless cold-starts by 11.97–18.57 pp over CASR (co-authored, under IEEE Access review) — and independently reproduced and extended CASR with a novel K=4 queue analysis (submitted to engrXiv)." },
-  { keys: ["iiit allahabad", "delta lab", "shiv ram dubey"], a: "At IIIT Allahabad's DeLTA lab (Jun 2026, under Dr. Shiv Ram Dubey), Anmol built DermaScan — attention-augmented lightweight CNNs for skin-lesion classification on HAM10000, with a live Streamlit demo." },
+  { keys: ["experience", "internship", "intern", "research intern"], a: "Anmol was an AI Engineering Intern at Toa Software in Yonago, Japan (Dec 2026), and did research internships at IIT Patna (serverless scheduling + RL, under Dr. Rajiv Misra, May–Jul 2026) and IIIT Allahabad's DeLTA lab (medical image classification, under Dr. Shiv Ram Dubey, Jun 2026). He is also a Google Gemini Student Ambassador, was an Adobe Student Ambassador, and volunteers with Sanchar Saathi." },
+  { keys: ["toa", "toa software", "tottori", "yonago", "japan", "japan internship", "internship in japan", "ai engineering intern"], w: 3, a: "In Dec 2026 Anmol was an AI Engineering Intern at Toa Software Co., Ltd. in Yonago, Tottori, Japan, through the Tottori Prefectural Government × Zenken international internship programme. He was selected as one of the final 2 students from KIIT University, after a 4-month Japanese language programme. He built a fully local bilingual RAG chatbot for Tottori tourism, cut its answer time from 40–100 s to 15–60 s, and worked in a Japanese team with daily pull-request reviews, daily reports in Japanese, and a final presentation delivered in Japanese." },
+  { keys: ["japanese", "zenken", "n5", "n4", "jlpt", "speak", "languages", "foreign language", "japanese level", "n5 certified", "certified in japanese"], w: 3, a: "Anmol completed a 4-month Japanese language programme with Zenken, studying up to N4 level, and passed the Zenken N5 exam (Zenken N5 certified). He used Japanese at work during his Toa Software internship: daily reports and the final presentation were in Japanese. For programming languages, ask about his skills." },
+  { keys: ["work culture", "ho-ren-so", "horenso", "japanese team", "pull request", "team"], w: 3, a: "At Toa Software, Anmol worked the Japanese way: morning and evening meetings, Ho-Ren-So (report, inform, consult), a daily branch and pull-request review workflow, daily reports in Japanese, and a final presentation in Japanese." },
+  { keys: ["iit patna", "rajiv misra"], a: "At IIT Patna (May–Jul 2026, under Dr. Rajiv Misra), Anmol built TWASAC, a Transformer-Attention SAC scheduler that cuts serverless cold-starts by 11.97–18.57 pp over CASR (co-authored, under IEEE Access review), and independently reproduced and extended CASR with a novel K=4 queue analysis (submitted to engrXiv)." },
+  { keys: ["iiit allahabad", "delta lab", "shiv ram dubey"], a: "At IIIT Allahabad's DeLTA lab (Jun 2026, under Dr. Shiv Ram Dubey), Anmol built DermaScan, attention-augmented lightweight CNNs for skin-lesion classification on HAM10000, with a live Streamlit demo." },
   { keys: ["ambassador", "google", "gemini student"], a: "Anmol is a Google Gemini Student Ambassador (May 2026 – present, GID: 6279), representing Google Gemini's student programs on campus and creating technical content." },
-  { keys: ["adobe"], a: "Anmol was an Adobe Student Ambassador (Sep 2025 – May 2026) — campus point of contact for Adobe initiatives, selected in the top 80 of 1,500+ applicants." },
+  { keys: ["adobe"], a: "Anmol was an Adobe Student Ambassador (Sep 2025 – May 2026), the campus point of contact for Adobe initiatives, selected in the top 80 of 1,500+ applicants." },
   { keys: ["sanchar", "dot", "telecommunications", "sanchar mitra", "sanchar saathi"], a: "Anmol is a Sanchar Mitra (Student Volunteer) with the Department of Telecommunications' Sanchar Saathi citizen-safety initiative, since Feb 2026." },
 
-  // Societies / clubs
-  { keys: ["mentor", "society", "societies", "club", "usc", "rpa", "uipath"], a: "Anmol is a Student Mentor at USC.KIIT (UiPath Student Community, Sep 2025 – May 2026), where he mentored 100+ students in RPA & automation using UiPath — earning the Dedicated RPA Mentor Award — and is UiPath Student Developer certified." },
-  { keys: ["mood indigo", "pr representative", "iit bombay"], a: "Anmol was PR Representative for KIIT University at Mood Indigo 2025, IIT Bombay (Sep–Dec 2025) — Asia's largest college cultural festival." },
+  { keys: ["mentor", "society", "societies", "club", "usc", "rpa", "uipath"], a: "Anmol is a Student Mentor at USC.KIIT (UiPath Student Community, Sep 2025 – May 2026). He mentored 100+ students in RPA & automation using UiPath, earned the Dedicated RPA Mentor Award, and is UiPath Student Developer certified." },
+  { keys: ["mood indigo", "pr representative", "iit bombay"], a: "Anmol was PR Representative for KIIT University at Mood Indigo 2025, IIT Bombay (Sep–Dec 2025), Asia's largest college cultural festival." },
 
-  // Publications
   { keys: ["publication", "paper", "papers", "published", "preprint", "ieee", "arxiv", "engrxiv"], a: "Three papers: TWASAC (co-authored, under IEEE Access review), a CASR reproduction study (submitted to engrXiv), and DermaScan (submitted to DeLTA lab, IIIT Allahabad)." },
 
-  // Achievements — general + specific
-  { keys: ["achievement", "achievements", "award", "awards"], a: "Highlights: 9.77 CGPA with a perfect 10.00 SGPA in Sem 2 (and the KIIT Merit Scholarship that came with it), 3 research papers authored/co-authored, top-80-of-1,500+ selection as an Adobe Student Ambassador, the Dedicated RPA Mentor Award for mentoring 100+ students, and an NCC Naval Wing 'A' Certificate." },
+  { keys: ["achievement", "achievements", "award", "awards", "selected"], a: "Highlights: selected as one of the final 2 KIIT students for the Tottori Prefectural Government × Zenken internship at Toa Software, Japan; Zenken N5 certified; 9.77 CGPA with a perfect 10.00 SGPA in Sem 2 (and the KIIT Merit Scholarship that came with it); 3 research papers authored/co-authored; top 80 of 1,500+ as an Adobe Student Ambassador; the Dedicated RPA Mentor Award for mentoring 100+ students; and an NCC Naval Wing 'A' Certificate." },
   { keys: ["ncc", "naval"], a: "Anmol holds an NCC Naval Wing 'A' Certificate." },
 
-  // Certifications
-  { keys: ["certification", "certificate", "certified", "nptel", "modern c++"], a: "Anmol completed NPTEL's Programming in Modern C++ (Elite certification, IIT Kharagpur, Jan–Apr 2026, scored 62%)." },
+  { keys: ["certification", "certificate", "certified", "nptel", "modern c++"], a: "Certifications: Zenken N5 (Japanese language, after a 4-month programme studying up to N4 level), NPTEL Programming in Modern C++ (Elite, IIT Kharagpur, Jan–Apr 2026, 62%), the McKinsey Forward Program (Jun 2026), and UiPath Student Developer." },
   { keys: ["mckinsey", "forward program"], a: "Anmol completed the McKinsey.org Forward program (Jun 2026), covering problem-solving frameworks, communication and digital-toolkit skills." },
 
-  // Coding profiles — overview + individual
-  { keys: ["dsa", "competitive", "coding", "practice", "rating"], a: "Anmol is an active competitive programmer — Expert-rated on Codeforces, 3\u2605 on CodeChef, and active on LeetCode and GitHub — alongside working through structured DSA in Java." },
-  { keys: ["leetcode"], a: "Anmol's LeetCode handle is @Cookscancook — linked in the Coding Profiles section." },
+  { keys: ["dsa", "competitive", "coding", "practice", "rating"], a: "Anmol is an active competitive programmer: Expert-rated on Codeforces, 3\u2605 on CodeChef, and active on LeetCode and GitHub, alongside working through structured DSA in Java." },
+  { keys: ["leetcode"], a: "Anmol's LeetCode handle is @Cookscancook, linked in the Coding Profiles section." },
   { keys: ["codechef"], a: "Anmol is 3\u2605 rated on CodeChef under @krishn4nmol." },
   { keys: ["codeforces"], a: "Anmol holds an Expert rating on Codeforces under @Cookscancook." },
-  { keys: ["github"], a: "Anmol's GitHub is @Krishn4nmol — all his major projects (TWASAC, CASR, DermaScan, Attention Span Optimizer) are public there." },
+  { keys: ["github"], a: "Anmol's GitHub is @Krishn4nmol, and his major open projects (TWASAC, CASR, DermaScan, Attention Span Optimizer) are public there." },
 
-  // Hire / contact
-  { keys: ["hire", "why", "strength", "good", "fit", "available", "opportunity", "opportunities", "job", "recruit"], a: "Yes — Anmol is open to SDE internships and roles. His edge: he spans systems, ML and full-stack, and turns research into things that actually ship. Reach out via the contact form, email, or phone below!" },
-  { keys: ["resume", "cv", "download"], a: profile.resume ? `Grab Anmol's resume here: ${profile.resume}` : "The resume link is being added shortly — reach out via the contact form, email or phone and Anmol will send it over." },
+  { keys: ["hire", "why", "strength", "good", "fit", "available", "opportunity", "opportunities", "job", "recruit"], a: "Yes, Anmol is open to SDE internships and roles. His edge: he spans systems, ML and full-stack, has shipped a local RAG system in a Japanese engineering team, and turns research into things that actually ship. Reach out via the contact form, email, or phone below!" },
+  { keys: ["resume", "cv", "download"], a: profile.resume ? `Grab Anmol's resume here: ${profile.resume}` : "The resume link is being added shortly. Reach out via the contact form, email or phone and Anmol will send it over." },
   { keys: ["contact", "reach", "email", "phone", "call", "number", "linkedin", "connect", "message"], a: `You can reach Anmol by dropping a message on the contact form below, by email (${profile.email}), or by phone (${profile.phone}). He's also on GitHub and LinkedIn.` },
   { keys: ["location", "where", "based", "city"], a: `Anmol is based in ${profile.location}.` },
 ];
 
 const chatSuggestions = [
   "What are your best projects?",
-  "Tell me about TWASAC",
+  "Tell me about your Japan internship",
   "What are your achievements?",
   "How can I contact Anmol?",
 ];
-
-/* ------------------------------- HOOKS/UTILS ------------------------------ */
 
 function useReveal() {
   const ref = useRef(null);
@@ -333,20 +345,86 @@ function findAnswer(input) {
   const q = input.toLowerCase();
   let best = null, score = 0;
   for (const item of chatKB) {
-    const s = item.keys.reduce((acc, k) => acc + (q.includes(k) ? k.length : 0), 0);
+    const s = item.keys.reduce((acc, k) => {
+      const hit = k.length <= 3 ? new RegExp(`\\b${k}\\b`).test(q) : q.includes(k);
+      return acc + (hit ? k.length : 0);
+    }, 0) * (item.w || 1);
     if (s > score) { score = s; best = item; }
   }
   return score > 0
     ? best.a
-    : "Good question — I don't have a canned answer for that one. Drop it in the contact form below and Anmol will follow up, or email/call him directly.";
+    : "Good question, but I don't have a canned answer for that one. Drop it in the contact form below and Anmol will follow up, or email/call him directly.";
 }
 
-/* -------------------------------- CHATBOT --------------------------------- */
+function Starfield() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tints = ["255,255,255", "255,255,255", "255,255,255", "246,196,83", "110,231,183"];
+    let w, h, stars, shoot = null, raf, nextShoot = performance.now() + 4000;
+
+    const init = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(220, Math.max(70, Math.floor((w * h) / 9000)));
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.3 + 0.2, p: Math.random() * 6.28,
+        s: 0.4 + Math.random() * 1.2, v: 0.02 + Math.random() * 0.08,
+        t: tints[Math.floor(Math.random() * tints.length)],
+      }));
+    };
+
+    const frame = (now) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const st of stars) {
+        const a = 0.3 + 0.7 * Math.abs(Math.sin(st.p + now * 0.001 * st.s));
+        ctx.fillStyle = `rgba(${st.t},${a})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, 6.283);
+        ctx.fill();
+        if (!reduce) {
+          st.y += st.v;
+          if (st.y > h + 2) { st.y = -2; st.x = Math.random() * w; }
+        }
+      }
+      if (!reduce) {
+        if (!shoot && now > nextShoot) shoot = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.35, life: 0 };
+        if (shoot) {
+          const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - 90, shoot.y - 45);
+          g.addColorStop(0, "rgba(255,255,255,.9)");
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(shoot.x, shoot.y);
+          ctx.lineTo(shoot.x - 90, shoot.y - 45);
+          ctx.stroke();
+          shoot.x += 9; shoot.y += 4.5; shoot.life += 1;
+          if (shoot.life > 55) { shoot = null; nextShoot = now + 6000 + Math.random() * 6000; }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    init();
+    raf = requestAnimationFrame(frame);
+    window.addEventListener("resize", init);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", init); };
+  }, []);
+  return <canvas ref={ref} className="stars" />;
+}
 
 function ChatBot() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState([
-    { from: "bot", text: "Hi! I'm Anmol's assistant \uD83D\uDC4B Ask me anything about his work — or tap a suggestion below." },
+    { from: "bot", text: "Hi! I'm Anmol's assistant \uD83D\uDC4B Ask me anything about his work, or tap a suggestion below." },
   ]);
   const [val, setVal] = useState("");
   const [typing, setTyping] = useState(false);
@@ -405,8 +483,6 @@ function ChatBot() {
   );
 }
 
-/* ------------------------------ TIMELINE BLOCK ---------------------------- */
-
 function Timeline({ items, icon: Icon = FlaskConical }) {
   return (
     <div className="timeline">
@@ -432,8 +508,6 @@ function Timeline({ items, icon: Icon = FlaskConical }) {
     </div>
   );
 }
-
-/* ------------------------------ MAIN COMPONENT ---------------------------- */
 
 export default function Portfolio() {
   const [theme, setTheme] = useState("dark");
@@ -463,9 +537,15 @@ export default function Portfolio() {
     <div className="root" data-theme={theme}>
       <style>{CSS}</style>
 
+      {theme === "dark" && (
+        <div className="space" aria-hidden="true">
+          <div className="nebula" />
+          <Starfield />
+        </div>
+      )}
+
       <div className="progress" style={{ width: `${progress}%` }} />
 
-      {/* NAV */}
       <nav className="nav">
         <button className="brand" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           {profile.firstName} {profile.lastName}<span className="dot">.</span>
@@ -478,9 +558,7 @@ export default function Portfolio() {
         </button>
       </nav>
 
-      {/* HERO */}
       <header className="hero">
-        <div className="hero-glow" />
         <div className="container">
           <h1 className="hero-name">
             {profile.firstName} <span className="last">{profile.lastName}</span>
@@ -499,7 +577,6 @@ export default function Portfolio() {
         </div>
       </header>
 
-      {/* ABOUT */}
       <section id="about" className="section">
         <div className="container narrow">
           <Reveal><p className="label">// About</p></Reveal>
@@ -513,7 +590,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* SKILLS */}
       <section id="skills" className="section alt">
         <div className="container">
           <Reveal><p className="label">// Skills</p></Reveal>
@@ -529,7 +605,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* WORK */}
       <section id="work" className="section">
         <div className="container">
           <Reveal><p className="label">// Work</p></Reveal>
@@ -555,7 +630,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* EXPERIENCE */}
       <section id="experience" className="section alt">
         <div className="container narrow">
           <Reveal><p className="label">// Experience</p></Reveal>
@@ -569,7 +643,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* SOCIETIES & CLUBS */}
       <section id="societies" className="section">
         <div className="container narrow">
           <Reveal><p className="label">// Societies &amp; Clubs</p></Reveal>
@@ -578,7 +651,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* EDUCATION + PROFILES */}
       <section id="education" className="section alt">
         <div className="container">
           <Reveal><p className="label">// Education &amp; Profiles</p></Reveal>
@@ -618,7 +690,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ACADEMIC RECORD */}
       <section id="academics" className="section">
         <div className="container">
           <Reveal><p className="label">// Academic Record</p></Reveal>
@@ -646,7 +717,6 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* CERTIFICATIONS */}
       <section id="certifications" className="section alt">
         <div className="container narrow">
           <Reveal><p className="label">// Certifications</p></Reveal>
@@ -659,17 +729,15 @@ export default function Portfolio() {
                   <p className="cert-prov">{c.provider}</p>
                   <span className="cert-note">{c.note}</span>
                 </div>
-                <a className="cert-link" href={c.url} target="_blank" rel="noreferrer">View <ExternalLink size={14} /></a>
+                {c.url && <a className="cert-link" href={c.url} target="_blank" rel="noreferrer">View <ExternalLink size={14} /></a>}
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CONTACT */}
       <ContactSection />
 
-      {/* FOOTER */}
       <footer className="footer">
         <div className="container foot-inner">
           <span>© {new Date().getFullYear()} {profile.firstName} {profile.lastName}</span>
@@ -682,7 +750,6 @@ export default function Portfolio() {
         </div>
       </footer>
 
-      {/* FLOATING */}
       <button className={`totop ${showTop ? "show" : ""}`} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
         <ArrowUp size={18} />
       </button>
@@ -691,11 +758,9 @@ export default function Portfolio() {
   );
 }
 
-/* ------------------------------ CONTACT FORM ------------------------------ */
-
 function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle");
 
   const API = import.meta.env.VITE_API_URL || "";
 
@@ -720,7 +785,7 @@ function ContactSection() {
 
   const btnText =
     status === "sending" ? "Sending…" :
-    status === "sent" ? "Sent — thank you!" :
+    status === "sent" ? "Sent, thank you!" :
     status === "error" ? "Try again" : "Send message";
 
   return (
@@ -737,7 +802,6 @@ function ContactSection() {
             <input placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             <input placeholder="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             <textarea placeholder="Your message or question…" rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
-            {/* honeypot — hidden from people, catches spam bots */}
             <input
               type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
               value={form.website}
@@ -747,8 +811,8 @@ function ContactSection() {
             <button className="btn primary full" onClick={submit} disabled={status === "sending"}>
               <Send size={16} /> {btnText}
             </button>
-            {status === "sent" && <p className="sent-note">Thanks — your message was saved. Anmol will get back to you.</p>}
-            {status === "error" && <p className="sent-note" style={{ color: "var(--amber)" }}>Couldn't send right now — please email or call instead.</p>}
+            {status === "sent" && <p className="sent-note">Thanks, your message was saved. Anmol will get back to you.</p>}
+            {status === "error" && <p className="sent-note" style={{ color: "var(--pop)" }}>Couldn't send right now. Please email or call instead.</p>}
           </Reveal>
 
           <Reveal delay={200} className="contact-side">
@@ -764,25 +828,37 @@ function ContactSection() {
   );
 }
 
-/* ---------------------------------- CSS ----------------------------------- */
-
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 .root{
-  --bg:#0b0e14; --surface:#12161f; --surface-2:#171c27;
-  --line:#232a37; --text:#e6edf3; --muted:#8b96a8;
-  --primary:#7c8cff; --cyan:#39d6e6; --amber:#f5a623;
-  --grad:linear-gradient(120deg,#7c8cff 0%,#39d6e6 100%);
-  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --bg:#06070a; --surface:rgba(17,20,23,.66); --surface-2:rgba(24,28,32,.66);
+  --panel:#0f1215; --alt:rgba(8,10,12,.5);
+  --line:rgba(255,255,255,.09); --text:#f3f1ea; --muted:#a4a99f;
+  --primary:#34d399; --accent:#f6c453; --pop:#3ddc97; --red:#f0556a;
+  --grad:linear-gradient(120deg,#34d399 0%,#f6c453 52%,#f0556a 100%);
+  --shadow:0 10px 40px rgba(0,0,0,.5);
+  --on-grad:#0a0c08;
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
-  min-height:100vh; line-height:1.6; overflow-x:hidden;
+  min-height:100vh; line-height:1.6; overflow-x:hidden; position:relative; isolation:isolate;
 }
 .root[data-theme="light"]{
-  --bg:#fafbfd; --surface:#ffffff; --surface-2:#f2f5fa;
-  --line:#e5e9f0; --text:#111725; --muted:#5a6577;
-  --shadow:0 10px 40px rgba(30,50,90,.10);
+  --bg:#f8f6ef; --surface:#ffffff; --surface-2:#f1eee4;
+  --panel:#ffffff; --alt:#ffffff;
+  --line:#e4dfd0; --text:#1b1f1c; --muted:#656b64;
+  --primary:#0f9d6e; --accent:#a8740a; --pop:#0f8f6b; --red:#c93a4e;
+  --grad:linear-gradient(120deg,#25b886 0%,#e5b030 52%,#e0485c 100%);
+  --shadow:0 10px 40px rgba(40,50,30,.12);
+  --on-grad:#0a0c08;
 }
+.space{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.nebula{position:absolute;inset:-10%;
+  background:
+    radial-gradient(42% 38% at 12% 18%,rgba(52,211,153,.17),transparent 70%),
+    radial-gradient(38% 34% at 88% 72%,rgba(240,85,106,.15),transparent 70%),
+    radial-gradient(30% 28% at 70% 12%,rgba(246,196,83,.10),transparent 70%),
+    radial-gradient(34% 30% at 20% 90%,rgba(246,196,83,.07),transparent 70%)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
 *{box-sizing:border-box;margin:0}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -796,7 +872,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   padding:14px 24px;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);
   border-bottom:1px solid var(--line)}
 .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
-.brand .dot{color:var(--cyan)}
+.brand .dot{color:var(--accent)}
 .nav-links{display:flex;gap:4px}
 .nav-links button{padding:7px 12px;border-radius:8px;font-size:.9rem;color:var(--muted);transition:.2s}
 .nav-links button:hover{color:var(--text);background:var(--surface)}
@@ -805,38 +881,37 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @media(max-width:680px){.nav-links{display:none}}
 
 .hero{position:relative;padding:120px 0 96px;overflow:hidden}
-.hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:680px;height:680px;
-  background:radial-gradient(circle,rgba(124,140,255,.22),transparent 62%);pointer-events:none;filter:blur(10px)}
 .hero-name{font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.6rem,8vw,5rem);line-height:1.02;letter-spacing:-.03em}
 .hero-name .last{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero-role{font-family:'JetBrains Mono';font-size:clamp(1rem,3vw,1.5rem);color:var(--muted);margin:16px 0 4px;min-height:1.6em}
-.caret{color:var(--cyan);animation:blink 1s step-end infinite}
+.caret{color:var(--accent);animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:500;font-size:.92rem;transition:.2s;border:1px solid var(--line)}
-.btn.primary{background:var(--grad);color:#08101c;border:none;font-weight:600}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,140,255,.35)}
+.btn.primary{background:var(--grad);color:var(--on-grad);border:none;font-weight:600}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,211,153,.30)}
 .btn.ghost{background:var(--surface)}
 .btn.ghost:hover{border-color:var(--primary);color:var(--text);transform:translateY(-2px)}
 .btn.full{width:100%;justify-content:center}
 
 .section{padding:88px 0}
-.section.alt{background:var(--surface)}
-.label{font-family:'JetBrains Mono';font-size:.82rem;color:var(--cyan);margin-bottom:12px}
+.section.alt{background:var(--alt)}
+.label{font-family:'JetBrains Mono';font-size:.82rem;color:var(--accent);margin-bottom:12px}
 .h2{font-family:'Space Grotesk';font-weight:600;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:26px}
 .prose{color:var(--muted);font-size:1.05rem;max-width:640px}
 
 .about-list{list-style:none;display:grid;gap:11px;margin-top:22px}
 .about-list li{position:relative;padding-left:22px;color:var(--muted);font-size:1rem}
-.about-list li::before{content:'▹';position:absolute;left:0;color:var(--cyan)}
+.about-list li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
 
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.skill-card,.proj-card,.sem-card,.cert-card,.edu-item,.profile-inner,.ach-block{backdrop-filter:blur(8px)}
 .skill-card{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.25s}
-.section.alt .skill-card{background:var(--bg)}
+.section.alt .skill-card{background:var(--surface-2)}
 .skill-card:hover{border-color:var(--primary);transform:translateY(-3px)}
 .skill-head{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:14px;font-size:.95rem}
-.skill-head svg{color:var(--cyan)}
+.skill-head svg{color:var(--accent)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font-size:.8rem;padding:5px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .section.alt .tag{background:var(--surface-2)}
@@ -850,55 +925,55 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .proj-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .proj-top h3{font-family:'Space Grotesk';font-size:1.25rem;font-weight:600}
 .proj-links{display:flex;gap:12px;color:var(--muted)}
-.proj-links a:hover{color:var(--cyan)}
+.proj-links a:hover{color:var(--accent)}
 .proj-blurb{color:var(--text);font-weight:500;margin-bottom:10px;font-size:.96rem}
-.status-pill{align-self:flex-start;font-family:'JetBrains Mono';font-size:.68rem;color:var(--amber);border:1px solid var(--amber);border-radius:20px;padding:2px 10px;margin-bottom:14px;opacity:.9}
+.status-pill{align-self:flex-start;font-family:'JetBrains Mono';font-size:.68rem;color:var(--pop);border:1px solid var(--pop);border-radius:20px;padding:2px 10px;margin-bottom:14px;opacity:.9}
 .proj-bullets{list-style:none;display:grid;gap:8px;margin:0 0 16px}
 .proj-bullets li{position:relative;padding-left:18px;color:var(--muted);font-size:.88rem;line-height:1.5}
-.proj-bullets li::before{content:'▹';position:absolute;left:0;color:var(--cyan)}
+.proj-bullets li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
 .proj-tags{display:flex;gap:6px;margin-top:12px}
-.pill{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--cyan);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+.pill{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
 
 .timeline{position:relative;margin-top:8px;padding-left:4px}
 .tl-item{position:relative;padding:0 0 30px 34px;border-left:2px solid var(--line)}
 .tl-item:last-child{border-left-color:transparent}
 .tl-dot{position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-  background:var(--surface);border:2px solid var(--primary);color:var(--cyan)}
+  background:var(--surface);border:2px solid var(--primary);color:var(--accent)}
 .tl-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tl-row h3{font-family:'Space Grotesk';font-size:1.1rem;font-weight:600}
-.tl-period{font-family:'JetBrains Mono';font-size:.78rem;color:var(--cyan)}
+.tl-period{font-family:'JetBrains Mono';font-size:.78rem;color:var(--accent)}
 .tl-org{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
 .tl-body ul{padding-left:18px;color:var(--muted);font-size:.9rem}
 .tl-body li{margin-bottom:4px}
 .tl-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tl-link{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-family:'JetBrains Mono';color:var(--cyan);border:1px solid var(--line);border-radius:8px;padding:4px 10px;transition:.2s}
+.tl-link{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-family:'JetBrains Mono';color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;transition:.2s}
 .tl-link:hover{border-color:var(--primary);background:var(--surface)}
 
-.ach-block{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ach-block{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
 .section.alt .ach-block{background:var(--surface-2)}
 .ach-head{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:12px}
-.ach-head svg{color:var(--amber)}
+.ach-head svg{color:var(--pop)}
 .ach-list{list-style:none;display:grid;gap:8px}
 .ach-list li{position:relative;padding-left:20px;color:var(--muted);font-size:.92rem}
-.ach-list li::before{content:'▹';position:absolute;left:0;color:var(--cyan)}
+.ach-list li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
 
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
 @media(max-width:760px){.two-col{grid-template-columns:1fr;gap:36px}}
 .edu-list{display:grid;gap:14px}
 .edu-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .section.alt .edu-item{background:var(--surface-2)}
-.edu-ic{color:var(--cyan);flex-shrink:0;margin-top:2px}
+.edu-ic{color:var(--accent);flex-shrink:0;margin-top:2px}
 .edu-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .edu-row span{font-family:'JetBrains Mono';font-size:.76rem;color:var(--muted)}
 .edu-item p{color:var(--muted);font-size:.88rem;margin:2px 0}
-.edu-note{font-size:.8rem;color:var(--cyan);font-family:'JetBrains Mono'}
+.edu-note{font-size:.8rem;color:var(--accent);font-family:'JetBrains Mono'}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .profile-inner{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.2s}
 .section.alt .profile-inner{background:var(--surface-2)}
 .profile-inner:hover{border-color:var(--primary);transform:translateY(-3px)}
 .profile-row{display:flex;align-items:center;gap:8px}
 .profile-name{font-weight:600;font-size:.95rem}
-.rating-badge{font-family:'JetBrains Mono';font-size:.68rem;color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:1px 7px;margin-left:auto}
+.rating-badge{font-family:'JetBrains Mono';font-size:.68rem;color:var(--pop);border:1px solid var(--pop);border-radius:6px;padding:1px 7px;margin-left:auto}
 .profile-handle{font-size:.78rem;color:var(--muted)}
 
 .sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -906,14 +981,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sem-card:hover{border-color:var(--primary);transform:translateY(-3px)}
 .sem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .sem-name{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem}
-.sem-link{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-family:'JetBrains Mono';color:var(--cyan)}
+.sem-link{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-family:'JetBrains Mono';color:var(--accent)}
 .sem-link:hover{color:var(--primary)}
 .sem-stats{display:flex;gap:26px;margin-bottom:14px}
 .sem-stats > div{display:flex;flex-direction:column}
 .sem-num{font-family:'Space Grotesk';font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 .sem-lbl{font-family:'JetBrains Mono';font-size:.68rem;color:var(--muted);margin-top:5px;letter-spacing:.04em}
 .sem-courses{color:var(--muted);font-size:.84rem;line-height:1.5}
-.sem-award{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.75rem;font-family:'JetBrains Mono';color:var(--amber);border:1px solid var(--amber);border-radius:8px;padding:5px 11px;transition:.2s}
+.sem-award{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.75rem;font-family:'JetBrains Mono';color:var(--pop);border:1px solid var(--pop);border-radius:8px;padding:5px 11px;transition:.2s}
 .sem-award:hover{background:var(--surface)}
 
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
@@ -921,11 +996,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .cert-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.25s}
 .cert-card:hover{border-color:var(--primary);transform:translateY(-3px)}
 .cert-head{display:flex;align-items:center;gap:7px;margin-bottom:4px}
-.cert-head svg{color:var(--cyan);flex-shrink:0}
+.cert-head svg{color:var(--accent);flex-shrink:0}
 .cert-head h3{font-family:'Space Grotesk';font-size:1.02rem;font-weight:600}
 .cert-prov{color:var(--muted);font-size:.85rem}
-.cert-note{font-family:'JetBrains Mono';font-size:.7rem;color:var(--cyan)}
-.cert-link{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--cyan);border:1px solid var(--line);border-radius:9px;padding:8px 12px;flex-shrink:0;transition:.2s}
+.cert-note{font-family:'JetBrains Mono';font-size:.7rem;color:var(--accent)}
+.cert-link{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--accent);border:1px solid var(--line);border-radius:9px;padding:8px 12px;flex-shrink:0;transition:.2s}
 .cert-link:hover{border-color:var(--primary);background:var(--surface)}
 
 .contact-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:28px}
@@ -933,51 +1008,51 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .contact-form{display:flex;flex-direction:column;gap:12px}
 .contact-form input,.contact-form textarea{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:.94rem;transition:.2s;resize:vertical}
 .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--primary)}
-.sent-note{font-size:.82rem;color:var(--cyan)}
+.sent-note{font-size:.82rem;color:var(--accent)}
 .contact-side{display:flex;flex-direction:column;gap:14px;justify-content:center}
 .contact-line{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;transition:.2s;word-break:break-all}
-.contact-line svg{color:var(--cyan);flex-shrink:0}
+.contact-line svg{color:var(--accent);flex-shrink:0}
 a.contact-line:hover{color:var(--text)}
 
 .footer{border-top:1px solid var(--line);padding:26px 0}
 .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot-inner span{color:var(--muted);font-size:.85rem}
 .foot-links{display:flex;gap:16px;color:var(--muted)}
-.foot-links a:hover{color:var(--cyan)}
+.foot-links a:hover{color:var(--accent)}
 
-.totop{position:fixed;bottom:24px;left:24px;width:42px;height:42px;border-radius:50%;background:var(--surface);
+.totop{position:fixed;bottom:24px;left:24px;width:42px;height:42px;border-radius:50%;background:var(--panel);
   border:1px solid var(--line);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:var(--shadow)}
 .totop.show{opacity:1;pointer-events:auto}
-.totop:hover{border-color:var(--primary);color:var(--cyan)}
+.totop:hover{border-color:var(--primary);color:var(--accent)}
 
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:60;display:flex;align-items:center;gap:8px;
-  padding:13px 18px;border-radius:30px;background:var(--grad);color:#08101c;font-weight:600;font-size:.9rem;
-  box-shadow:0 8px 30px rgba(124,140,255,.4);transition:.25s}
+  padding:13px 18px;border-radius:30px;background:var(--grad);color:var(--on-grad);font-weight:600;font-size:.9rem;
+  box-shadow:0 8px 30px rgba(246,196,83,.30);transition:.25s}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
 .chat-panel{position:fixed;bottom:24px;right:24px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 48px));
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
   display:flex;flex-direction:column;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(20px) scale(.96);transition:.28s cubic-bezier(.2,.8,.2,1)}
 .chat-panel.open{opacity:1;pointer-events:auto;transform:none}
 .chat-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
 .chat-head-title{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600}
-.chat-head-title svg{color:var(--cyan)}
+.chat-head-title svg{color:var(--accent)}
 .chat-close{color:var(--muted)}.chat-close:hover{color:var(--text)}
 .chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
 .bubble{max-width:85%;padding:11px 14px;border-radius:14px;font-size:.9rem;line-height:1.5}
 .bubble.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
-.bubble.user{align-self:flex-end;background:var(--grad);color:#08101c;border-bottom-right-radius:4px;font-weight:500}
+.bubble.user{align-self:flex-end;background:var(--grad);color:var(--on-grad);border-bottom-right-radius:4px;font-weight:500}
 .bubble.typing{display:flex;gap:4px;align-items:center}
 .bubble.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
 .bubble.typing span:nth-child(2){animation-delay:.15s}.bubble.typing span:nth-child(3){animation-delay:.3s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 .chips{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .chip{text-align:left;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);font-size:.85rem;color:var(--text);transition:.18s}
-.chip:hover{border-color:var(--primary);color:var(--cyan)}
+.chip:hover{border-color:var(--primary);color:var(--accent)}
 .chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
 .chat-input input{flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--text);font-family:inherit;font-size:.9rem}
 .chat-input input:focus{outline:none;border-color:var(--primary)}
-.chat-input button{width:42px;border-radius:11px;background:var(--grad);color:#08101c;display:grid;place-items:center;flex-shrink:0}
+.chat-input button{width:42px;border-radius:11px;background:var(--grad);color:var(--on-grad);display:grid;place-items:center;flex-shrink:0}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}

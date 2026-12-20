@@ -1,22 +1,22 @@
-# Anmol Krishna — Portfolio (Full-Stack)
+# Anmol Krishna | Portfolio (Full-Stack)
 
 **Live site:** https://anmol-krishna.vercel.app
 
 An interactive portfolio with a curated "Ask Anmol" chatbot and a contact form that
 stores every visitor question in a database, plus a private `/admin` page to read them.
 
-- **client/** — React + Vite frontend (the portfolio)
-- **server/** — Express + MongoDB backend (stores contact-form messages)
+- **client/**: React + Vite frontend (the portfolio)
+- **server/**: Express + MongoDB backend (stores contact-form messages)
 
 ---
 
 ## 0. Install the tools (one time)
 
-- **Node.js 18+** — https://nodejs.org (this also installs `npm`)
-- **VS Code** — https://code.visualstudio.com
-- **Git** — https://git-scm.com
-- A free **GitHub** account — https://github.com
-- A free **MongoDB Atlas** account — https://www.mongodb.com/atlas
+- **Node.js 18+**: https://nodejs.org (this also installs `npm`)
+- **VS Code**: https://code.visualstudio.com
+- **Git**: https://git-scm.com
+- A free **GitHub** account: https://github.com
+- A free **MongoDB Atlas** account: https://www.mongodb.com/atlas
 
 Check Node works: open a terminal and run `node -v` (should print v18 or higher).
 
@@ -40,11 +40,11 @@ npm run dev
 ```
 
 Open the URL it prints (usually http://localhost:5173). You'll see the full site.
-The contact form won't save yet — that needs the backend (next steps).
+The contact form won't save yet. That needs the backend (next steps).
 
 ---
 
-## 3. Create your database (MongoDB Atlas — free)
+## 3. Create your database (MongoDB Atlas, free)
 
 1. Sign in at Atlas → **Create** a free **M0** cluster (any cloud/region).
 2. **Database Access** → *Add New Database User* → username + password (save these).
@@ -83,14 +83,14 @@ npm run dev
 You should see `MongoDB connected` and `API running on port 5000`.
 
 **Test it:** with both `client` (5173) and `server` (5000) running, submit the contact
-form on the site → it should say "Thanks — your message was saved." Verify it saved by
+form on the site → it should say "Thanks, your message was saved." Verify it saved by
 visiting in your browser:
 
 ```
 http://localhost:5000/api/messages?key=YOUR_ADMIN_KEY
 ```
 
-(use the same `ADMIN_KEY` you set). You'll see your message as JSON — or, nicer, visit
+(use the same `ADMIN_KEY` you set). You'll see your message as JSON, or, nicer, visit
 `http://localhost:5173/admin` and enter your `ADMIN_KEY` there for a clean message view.
 
 ---
@@ -119,7 +119,7 @@ git push -u origin main
 
 ---
 
-## 6. Deploy the backend (Render — free)
+## 6. Deploy the backend (Render, free)
 
 1. https://render.com → sign in with GitHub → **New → Web Service** → pick this repo.
 2. Settings:
@@ -138,7 +138,7 @@ git push -u origin main
 
 ---
 
-## 7. Deploy the frontend (Vercel — free)
+## 7. Deploy the frontend (Vercel, free)
 
 1. https://vercel.com → sign in with GitHub → **Add New → Project** → pick this repo.
 2. Settings:
@@ -146,7 +146,7 @@ git push -u origin main
    - **Framework Preset:** Vite (auto-detected)
 3. **Environment Variables** → add:
    - `VITE_API_URL` = your Render backend URL from step 6
-4. **Deploy.** You'll get a URL like `https://your-project.vercel.app` — you can rename
+4. **Deploy.** You'll get a URL like `https://your-project.vercel.app`, you can rename
    this later in Vercel → Settings → Domains.
 
 ---
@@ -162,7 +162,7 @@ git push -u origin main
 
 ---
 
-## 9. SEO — get found on Google
+## 9. SEO, get found on Google
 
 The frontend already ships with search-friendly metadata: page title/description, Open
 Graph tags, JSON-LD structured data identifying Anmol as a Person, `robots.txt`, and
@@ -172,12 +172,12 @@ To get indexed faster:
 
 1. Go to **search.google.com/search-console** → add your Vercel URL as a property
    (**URL prefix** method).
-2. Verify ownership via the **HTML tag** method — copy the `<meta name="google-site-
+2. Verify ownership via the **HTML tag** method: copy the `<meta name="google-site-
    verification" ...>` tag it gives you into `client/index.html`'s `<head>`, then push.
 3. Once verified, go to **Sitemaps** → submit `sitemap.xml`.
 4. Go to **URL Inspection** → paste your homepage URL → **Request Indexing**.
 
-> New properties sometimes hit a daily indexing-request quota — if so, it resets in 24h
+> New properties sometimes hit a daily indexing-request quota. If so, it resets in 24h
 > and Google will typically crawl the site on its own in the meantime anyway.
 
 ---
@@ -193,7 +193,7 @@ anmol-portfolio/
 │   │   └── favicon.svg
 │   ├── src/
 │   │   ├── App.jsx         # the portfolio (edit content/chatbot here)
-│   │   ├── Admin.jsx       # /admin — view submitted messages
+│   │   ├── Admin.jsx       # /admin: view submitted messages
 │   │   ├── main.jsx        # routes "/" → App, "/admin" → Admin
 │   │   └── index.css
 │   ├── index.html          # SEO meta tags, structured data
@@ -209,7 +209,7 @@ anmol-portfolio/
   `CLIENT_ORIGIN` doesn't include your frontend URL (CORS).
 - **Backend won't start / `ECONNRESET`** → check `MONGODB_URI` is correct and Atlas
   Network Access allows `0.0.0.0/0`. Some networks also need the IPv4 fix mentioned in
-  step 3 — already built into `server/index.js`.
+  step 3, already built into `server/index.js`.
 - **Can't view messages** → the `key=` in the URL (or entered on `/admin`) must exactly
   match `ADMIN_KEY`.
 - **`/admin` shows a 404 on Vercel** → make sure `client/vercel.json` was deployed;

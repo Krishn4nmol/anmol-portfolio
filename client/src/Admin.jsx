@@ -1,14 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Lock, RefreshCw, Mail, Clock, LogOut, Inbox, AlertCircle } from "lucide-react";
 
-/* ============================================================================
-   ADMIN — private view of contact-form submissions.
-   Visit /admin on the deployed site. Enter your ADMIN_KEY to unlock.
-   The key is kept only in this browser tab's memory + localStorage for
-   convenience (so you don't retype it every visit) — never sent anywhere
-   except as a query param to your own API.
-   ============================================================================ */
-
 const STORAGE_KEY = "portfolio_admin_key";
 
 function timeAgo(iso) {
@@ -28,7 +20,7 @@ export default function Admin() {
   const [key, setKey] = useState(() => localStorage.getItem(STORAGE_KEY) || "");
   const [inputKey, setInputKey] = useState("");
   const [messages, setMessages] = useState(null);
-  const [status, setStatus] = useState("idle"); // idle | loading | error | unauthorized
+  const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   const API = import.meta.env.VITE_API_URL || "";
@@ -118,7 +110,7 @@ export default function Admin() {
           </div>
 
           {status === "error" && (
-            <div className="admin-error-banner"><AlertCircle size={16} /> {errorMsg} — check your backend is awake and try Refresh.</div>
+            <div className="admin-error-banner"><AlertCircle size={16} /> {errorMsg}. Check that your backend is awake and try Refresh.</div>
           )}
 
           {status === "loading" && !messages && (
@@ -156,10 +148,10 @@ const ADMIN_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 .admin-root{
-  --bg:#0b0e14; --surface:#12161f; --surface-2:#171c27;
-  --line:#232a37; --text:#e6edf3; --muted:#8b96a8;
-  --primary:#7c8cff; --cyan:#39d6e6; --danger:#f5716a;
-  --grad:linear-gradient(120deg,#7c8cff 0%,#39d6e6 100%);
+  --bg:#06070a; --surface:#111417; --surface-2:#181c20;
+  --line:#262a2e; --text:#f3f1ea; --muted:#a4a99f;
+  --primary:#34d399; --accent:#f6c453; --danger:#f5716a;
+  --grad:linear-gradient(120deg,#34d399 0%,#f6c453 52%,#f0556a 100%);
   font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg);
   min-height:100vh;
 }
@@ -169,19 +161,19 @@ const ADMIN_CSS = `
 
 .admin-gate{min-height:100vh;display:grid;place-items:center;padding:24px}
 .admin-gate-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px 32px;max-width:360px;width:100%;text-align:center}
-.admin-gate-icon{width:48px;height:48px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 18px;color:var(--cyan)}
+.admin-gate-icon{width:48px;height:48px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 18px;color:var(--accent)}
 .admin-gate-card h1{font-family:'Space Grotesk';font-size:1.4rem;margin-bottom:8px}
 .admin-gate-card p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .admin-gate-card form{display:flex;flex-direction:column;gap:12px}
 .admin-gate-card input{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:.94rem}
 .admin-gate-card input:focus{outline:none;border-color:var(--primary)}
-.admin-gate-card button[type=submit]{background:var(--grad);color:#08101c;border:none;border-radius:11px;padding:12px;font-weight:600;font-size:.94rem}
+.admin-gate-card button[type=submit]{background:var(--grad);color:#0a0c08;border:none;border-radius:11px;padding:12px;font-weight:600;font-size:.94rem}
 .admin-gate-error{display:flex;align-items:center;gap:6px;justify-content:center;color:var(--danger);font-size:.82rem;margin-top:14px}
 
 .admin-panel{max-width:760px;margin:0 auto;padding:40px 24px 80px}
 .admin-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}
 .admin-header h1{font-family:'Space Grotesk';font-size:1.5rem;display:flex;align-items:center;gap:9px}
-.admin-header h1 svg{color:var(--cyan)}
+.admin-header h1 svg{color:var(--accent)}
 .admin-sub{color:var(--muted);font-size:.85rem;margin-top:4px;font-family:'JetBrains Mono'}
 .admin-actions{display:flex;gap:10px}
 .admin-btn{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--text);font-size:.85rem;transition:.2s}
@@ -202,7 +194,7 @@ const ADMIN_CSS = `
 .admin-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
 .admin-name{font-family:'Space Grotesk';font-weight:600;font-size:1.02rem}
 .admin-time{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.76rem;font-family:'JetBrains Mono';flex-shrink:0}
-.admin-email{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font-size:.85rem;margin-bottom:12px}
+.admin-email{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;margin-bottom:12px}
 .admin-email:hover{text-decoration:underline}
 .admin-message{color:var(--text);font-size:.94rem;line-height:1.6;white-space:pre-wrap}
 

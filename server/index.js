@@ -9,7 +9,6 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Comma-separated list of allowed frontends (local + your Vercel URL)
 const allowed = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((s) => s.trim());
@@ -17,7 +16,6 @@ const allowed = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
 app.use(cors({ origin: allowed }));
 app.use(express.json({ limit: "10kb" }));
 
-// --- simple per-IP rate limit: max 5 messages / minute ---
 const hits = new Map();
 app.use("/api/messages", (req, res, next) => {
   if (req.method !== "POST") return next();
@@ -28,18 +26,16 @@ app.use("/api/messages", (req, res, next) => {
   rec.count += 1;
   hits.set(ip, rec);
   if (rec.count > 5)
-    return res.status(429).json({ error: "Too many messages — try again in a minute." });
+    return res.status(429).json({ error: "Too many messages. Try again in a minute." });
   next();
 });
 
-// health check
 app.get("/", (_req, res) => res.json({ ok: true, service: "anmol-portfolio-api" }));
 
-// --- create a message (public) ---
 app.post("/api/messages", async (req, res) => {
   try {
     const { name, email, message, website } = req.body || {};
-    if (website) return res.status(200).json({ ok: true }); // honeypot tripped → silently ignore
+    if (website) return res.status(200).json({ ok: true });
     if (!name || !email || !message)
       return res.status(400).json({ error: "name, email and message are required." });
     if (name.length > 100 || email.length > 150 || message.length > 2000)
@@ -55,8 +51,6 @@ app.post("/api/messages", async (req, res) => {
   }
 });
 
-// --- read messages (admin only) ---
-// GET /api/messages?key=YOUR_ADMIN_KEY
 app.get("/api/messages", async (req, res) => {
   if (!process.env.ADMIN_KEY || req.query.key !== process.env.ADMIN_KEY)
     return res.status(401).json({ error: "Unauthorized" });
@@ -65,7 +59,7 @@ app.get("/api/messages", async (req, res) => {
 });
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(process.env.MONGODB_URI, { family: 4 })
   .then(() => {
     console.log("MongoDB connected");
     app.listen(PORT, () => console.log(`API running on port ${PORT}`));
